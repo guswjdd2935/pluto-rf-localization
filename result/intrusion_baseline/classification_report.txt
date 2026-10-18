@@ -1,0 +1,12 @@
+Split: session_disjoint
+Train: 5516, Test: 1950
+Accuracy: 0.9733, Balanced accuracy: 0.9788, ROC AUC: 0.9961
+
+              precision    recall  f1-score   support
+
+       empty     0.8605    0.9867    0.9193       300
+    occupied     0.9975    0.9709    0.9840      1650
+
+    accuracy                         0.9733      1950
+   macro avg     0.9290    0.9788    0.9516      1950
+weighted avg     0.9764    0.9733    0.9741      1950

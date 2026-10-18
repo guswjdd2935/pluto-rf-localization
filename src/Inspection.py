@@ -1,14 +1,4 @@
-"""Jupyter/VS Code Remote-SSH IQ inspection with cumulative removal CSV.
 
-In a VS Code Jupyter notebook run:
-    %run /workspace/pluto_sdr/src/Inspection.py
-
-Or import and call:
-    from Inspection import launch
-    launch()
-
-Requires numpy, matplotlib, ipywidgets, IPython. No scipy or GUI backend.
-"""
 import csv
 import io
 import json
@@ -251,7 +241,6 @@ def launch():
 
 
 if __name__ == '__main__':
-    # This file must run inside a Jupyter kernel; plain Python does not show widgets.
     try:
         from IPython import get_ipython
         shell = get_ipython()

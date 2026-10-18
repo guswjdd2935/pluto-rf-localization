@@ -1,0 +1,36 @@
+{
+  "coordinate_rule": "xNN_yNN parsed as grid indices",
+  "grid_step_meters": null,
+  "unit": "grid units",
+  "split": "session_disjoint_seen_coordinates",
+  "total_valid": 6415,
+  "rejected": 0,
+  "train_files": 4810,
+  "test_files": 1605,
+  "train_sessions": 98,
+  "test_sessions": 33,
+  "n_train_positions": 30,
+  "n_test_positions": 25,
+  "best_model_selected_on_test_exploratory_only": "random_forest",
+  "models": {
+    "mean_baseline": {
+      "distance_mae": 2.0206740591349672,
+      "distance_rmse": 2.1660554282797437,
+      "p50": 2.0472777026485174,
+      "p90": 3.1215958330277718
+    },
+    "ridge": {
+      "distance_mae": 1.7280386453610086,
+      "distance_rmse": 1.9523604721293377,
+      "p50": 1.5953981533482315,
+      "p90": 3.041106812967395
+    },
+    "random_forest": {
+      "distance_mae": 1.5550742874557764,
+      "distance_rmse": 1.8378193989338767,
+      "p50": 1.4273441101547202,
+      "p90": 2.844845966370426
+    }
+  },
+  "limitations": "No holdout validation for model selection. Folders may encode grid indices, not meters. Session-disjoint does not guarantee independent dates or hardware conditions."
+}

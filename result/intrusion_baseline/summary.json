@@ -1,0 +1,63 @@
+{
+  "data_root": "/workspace/pluto_sdr/data/TX-30,RX71",
+  "positive_folders": [
+    "x00_y00",
+    "x00_y01",
+    "x00_y02",
+    "x00_y03",
+    "x00_y04",
+    "x01_y00",
+    "x01_y01",
+    "x01_y02",
+    "x01_y03",
+    "x01_y04",
+    "x02_y00",
+    "x02_y01",
+    "x02_y02",
+    "x02_y03",
+    "x02_y04",
+    "x03_y00",
+    "x03_y01",
+    "x03_y02",
+    "x03_y03",
+    "x03_y04",
+    "x04_y00",
+    "x04_y01",
+    "x04_y02",
+    "x04_y03",
+    "x04_y04",
+    "x05_y00",
+    "x05_y01",
+    "x05_y02",
+    "x05_y03",
+    "x05_y04"
+  ],
+  "samples": 7466,
+  "n_empty": 1051,
+  "n_occupied": 6415,
+  "sessions": {
+    "empty": 22,
+    "occupied": 131
+  },
+  "split_mode": "session_disjoint",
+  "train_size": 5516,
+  "test_size": 1950,
+  "accuracy": 0.9733333333333334,
+  "balanced_accuracy": 0.9787878787878788,
+  "roc_auc": 0.9961373737373738,
+  "confusion_matrix": [
+    [
+      296,
+      4
+    ],
+    [
+      48,
+      1602
+    ]
+  ],
+  "n_excluded": 4,
+  "n_rejected": 0,
+  "nperseg": 1024,
+  "bins": 128,
+  "seed": 42
+}
