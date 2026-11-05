@@ -43,7 +43,8 @@
 본 시스템은 **RF 신호 수집 → 신호 전처리 → CSI 추출 → 특징 집계 → 인원수 및 공간 점유 추정**의 단계로 구성됩니다.
 
 <p align="center">
-  <img src="images/system_architecture.png" width="100%" alt="RF Indoor Sensing System Architecture">
+  <img src="<img width="2048" height="717" alt="image" src="https://github.com/user-attachments/assets/b7176aff-3299-44a6-80bd-8a46a9d764a2" />
+" width="100%" alt="RF Indoor Sensing System Architecture">
 </p>
 
 ### 1. RF 데이터 수집 (Data Acquisition)
