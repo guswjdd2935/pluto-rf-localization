@@ -37,14 +37,12 @@
 
 ### GUI
 ![Tkinter](https://img.shields.io/badge/Tkinter-3776AB?style=for-the-badge&logo=python&logoColor=white)
-
 ## 🏗️ 시스템 아키텍처 (System Architecture)
 
 본 시스템은 **RF 신호 수집 → 신호 전처리 → CSI 추출 → 특징 집계 → 인원수 및 공간 점유 추정**의 단계로 구성됩니다.
 
 <p align="center">
-  <img src="<img width="2048" height="717" alt="image" src="https://github.com/user-attachments/assets/b7176aff-3299-44a6-80bd-8a46a9d764a2" />
-" width="100%" alt="RF Indoor Sensing System Architecture">
+  <img src="images/system_architecture.png" width="100%" alt="RF Indoor Sensing System Architecture">
 </p>
 
 ### 1. RF 데이터 수집 (Data Acquisition)
