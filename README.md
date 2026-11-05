@@ -37,3 +37,52 @@
 
 ### GUI
 ![Tkinter](https://img.shields.io/badge/Tkinter-3776AB?style=for-the-badge&logo=python&logoColor=white)
+
+## 🏗️ 시스템 아키텍처 (System Architecture)
+
+본 시스템은 **RF 신호 수집 → 신호 전처리 → CSI 추출 → 특징 집계 → 인원수 및 공간 점유 추정**의 단계로 구성됩니다.
+
+<p align="center">
+  <img src="images/system_architecture.png" width="100%" alt="RF Indoor Sensing System Architecture">
+</p>
+
+### 1. RF 데이터 수집 (Data Acquisition)
+- ADALM-Pluto SDR 기반 1Tx–1Rx OFDM 신호 송수신
+- 실내 측정 지점(Waypoint)별 복소 I/Q 데이터 20개 수집
+- 각 I/Q 데이터는 70개 OFDM 심볼로 구성
+
+### 2. 신호 전처리 (Signal Preprocessing)
+- DC Offset 제거 및 송신 Reference 신호 로드
+- Cyclic Prefix(CP) 기반 프레임 동기화
+- CP 제거 후 4,096-point FFT 수행
+- 활성 부반송파 1,584개 추출
+
+### 3. 채널 상태 정보 추출 (CSI Extraction)
+- 수신 신호와 송신 Reference를 이용한 채널 추정
+- 주파수 영역에서 CSI 계산 및 위상 정렬
+- 연속 수집한 20개 I/Q 데이터의 CSI 특징 집계
+
+### 4. 특징 추출 (Feature Extraction)
+
+CSI로부터 다음 5가지 특징을 추출하여 모델 입력으로 사용합니다.
+
+| 특징 | 설명 |
+|---|---|
+| Log Magnitude | CSI 크기의 로그 변환 |
+| Centered Log Magnitude | 로그 크기의 중심화 |
+| Normalized Real | CSI 실수부 정규화 |
+| Normalized Imaginary | CSI 허수부 정규화 |
+| Log Noise | 잡음 성분의 로그 특징 |
+
+- **최종 입력:** `5 × 1584` CSI 특징 행렬
+
+### 5. 인원수 및 공간 점유 추정 (Multi-Task Estimation)
+
+**U-Net2D 기반 공유 인코더(Shared Encoder)**를 활용하여 인원수와 공간 점유 상태를 추정합니다.
+
+- **Shared Encoder:** CSI 특징으로부터 공통 잠재 표현 추출
+- **Occupancy Decoder:** U-Net 디코더를 통해 구역별 점유 확률 예측
+- **People Counting Head:** Global Average Pooling(GAP), Fully Connected(FC), Softmax를 통해 0~3명 인원수 확률 예측
+- **Post-processing:** 예측 인원수 정보를 활용하여 공간 점유 결과 보정
+
+두 예측 작업이 공통 인코더의 특징을 활용하도록 구성하여, RF 신호에 포함된 공간 점유 정보와 인원수 관련 특징을 함께 학습합니다.
