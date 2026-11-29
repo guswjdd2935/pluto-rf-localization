@@ -1,0 +1,9 @@
+recordings/
+__pycache__/
+.venv/
+!/data/
+/data/**
+!/data/VER[12]/
+!/data/VER[12]/routes.json
+!/data/VER[12]/clips/
+!/data/VER[12]/clips/*.npz

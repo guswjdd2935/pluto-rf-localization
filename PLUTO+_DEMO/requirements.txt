@@ -1,0 +1,4 @@
+numpy
+pillow>=11.2.1
+matplotlib
+torch
