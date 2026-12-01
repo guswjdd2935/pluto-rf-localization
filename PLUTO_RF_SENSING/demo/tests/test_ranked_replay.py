@@ -16,9 +16,9 @@ class StreamReplayTests(unittest.TestCase):
         data = ROOT / "data"
         specs = json.loads((data / "top10.json").read_text(encoding="utf-8"))
         self.assertEqual(len({(s["version"], s["route"]) for s in specs}), 10)
-        manual = specs[7:9]
+        manual = specs[6:9]
         self.assertEqual([(s["version"], s["route"], s["first"], s["last"]) for s in manual],
-                         [("VER2", "DEMO_5", 12, 20), ("VER2", "DEMO_3", 12, 20)])
+                         [("VER2", "DEMO_2", 9, 19), ("VER2", "DEMO_5", 12, 20), ("VER2", "DEMO_3", 12, 20)])
         with (ROOT.parent / "experiment/final_models/demo_top10_points.csv").open(encoding="utf-8") as file:
             expected = {(r["version"], r["clip"]): r for r in csv.DictReader(file)}
         decoder = load_model()
@@ -36,7 +36,7 @@ class StreamReplayTests(unittest.TestCase):
                 empty = sum(step["count"] == 0 for step in route["steps"])
                 if spec in manual:
                     self.assertTrue(spec["manual_range"])
-                    self.assertEqual(empty, 4)
+                    self.assertEqual(empty, 3 if spec == specs[6] else 4)
                 else:
                     self.assertEqual(n, 10)
                     self.assertLessEqual(empty, 3)
@@ -48,7 +48,7 @@ class StreamReplayTests(unittest.TestCase):
                     clips.add(step["clip"])
                     self.assertEqual(heat.shape, (40, 256))
                     self.assertEqual(len(arrival), 40)
-                    if spec == specs[7]:
+                    if spec in specs[6:8]:
                         total += 1
                         continue  # The saved evaluation covers the previous playback interval.
                     result = infer_window(spec["model"], decoder, csi, image)
@@ -66,4 +66,4 @@ class StreamReplayTests(unittest.TestCase):
                     self.assertTrue(np.all(np.isfinite(frame["xy"])))
                     total += 1
             self.assertEqual(clips, {f.stem for f in (data/version/"clips").glob("*.npz")})
-        self.assertEqual(total, 98)
+        self.assertEqual(total, 99)

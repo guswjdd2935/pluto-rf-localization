@@ -56,11 +56,12 @@
   {
     "version": "VER2",
     "route": "DEMO_2",
-    "first": 4,
-    "last": 13,
+    "first": 9,
+    "last": 19,
     "model": "Tiny CNN",
     "gate": "off",
-    "method": "off"
+    "method": "off",
+    "manual_range": true
   },
   {
     "version": "VER2",

@@ -143,28 +143,8 @@
   {
     "id": "DEMO_2",
     "name": "DEMO_2",
-    "source_first": 4,
+    "source_first": 9,
     "steps": [
-      {
-        "clip": "DEMO_2_004",
-        "count": 1
-      },
-      {
-        "clip": "DEMO_2_005",
-        "count": 1
-      },
-      {
-        "clip": "DEMO_2_006",
-        "count": 2
-      },
-      {
-        "clip": "DEMO_2_007",
-        "count": 2
-      },
-      {
-        "clip": "DEMO_2_008",
-        "count": 2
-      },
       {
         "clip": "DEMO_2_009",
         "count": 2
@@ -184,6 +164,30 @@
       {
         "clip": "DEMO_2_013",
         "count": 2
+      },
+      {
+        "clip": "DEMO_2_014",
+        "count": 1
+      },
+      {
+        "clip": "DEMO_2_015",
+        "count": 1
+      },
+      {
+        "clip": "DEMO_2_016",
+        "count": 1
+      },
+      {
+        "clip": "DEMO_2_017",
+        "count": 0
+      },
+      {
+        "clip": "DEMO_2_018",
+        "count": 0
+      },
+      {
+        "clip": "DEMO_2_019",
+        "count": 0
       }
     ]
   },
