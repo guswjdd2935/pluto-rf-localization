@@ -43,6 +43,7 @@ def set_korean_font():
 set_korean_font()
 
 AUTO_COUNT = -1
+PLAN_COUNT = -2
 TRACK_COLORS = ("#1D69AD", "#D16B10", "#15825C", "#8452A3", "#9F436D", "#526F25")
 
 
@@ -194,7 +195,7 @@ class Display:
         count_heading = ttk.Label(countbox, text='인원 수 설정', style='Data.TLabel')
         count_heading.pack(anchor='w', pady=(9, 3))
         fixed_row = ttk.Frame(countbox); fixed_row.pack(fill='x')
-        for value, label in ((-1, 'AUTO'), (0, '0'), (1, '1'), (2, '2'), (3, '3')):
+        for value, label in ((PLAN_COUNT, '계획'), (-1, 'AUTO'), (0, '0'), (1, '1'), (2, '2'), (3, '3')):
             button = ttk.Radiobutton(fixed_row, text=label, value=value,
                                      variable=self.count_mode, style='Toolbutton')
             button.pack(side='left', fill='x', expand=True, padx=(0 if value == -1 else 3, 0))
@@ -314,7 +315,8 @@ class Display:
     def draw_result(self):
         r = self.last_result
         mode = self.count_mode.get()
-        self.fixed_count_status.set("AUTO · 인원 수 추정" if mode == AUTO_COUNT else f"{mode}명 수동 고정")
+        labels = {AUTO_COUNT: "AUTO · 인원 수 추정", PLAN_COUNT: "포인트별 계획 인원 고정"}
+        self.fixed_count_status.set(labels.get(mode, f"{mode}명 수동 고정"))
         if r is None:
             self.current_text.set("-- 명  /  WAITING")
             self.detail_text.set("")

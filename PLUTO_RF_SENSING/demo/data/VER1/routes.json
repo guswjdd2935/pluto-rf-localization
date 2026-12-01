@@ -1,37 +1,139 @@
 [
   {
     "id": "DEMO_6",
-    "name": "입장",
+    "name": "DEMO_6",
     "steps": [
       {
-        "clip": "B00_001"
+        "clip": "B00_001",
+        "count": 0
       },
       {
-        "clip": "B01_005"
+        "clip": "B01_005",
+        "count": 1
       },
       {
-        "clip": "B01_006"
+        "clip": "B01_006",
+        "count": 1
       },
       {
-        "clip": "B01_014"
+        "clip": "B01_014",
+        "count": 1
       },
       {
-        "clip": "B01_003"
+        "clip": "B01_003",
+        "count": 1
       },
       {
-        "clip": "B01_026"
+        "clip": "B01_026",
+        "count": 1
       },
       {
-        "clip": "B02_034"
+        "clip": "B02_034",
+        "count": 2
       },
       {
-        "clip": "B02_023"
+        "clip": "B02_023",
+        "count": 2
       },
       {
-        "clip": "B03_023"
+        "clip": "B03_023",
+        "count": 3
       },
       {
-        "clip": "B03_020"
+        "clip": "B03_020",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": "DEMO_2",
+    "name": "DEMO_2",
+    "steps": [
+      {
+        "clip": "B00_004",
+        "count": 0
+      },
+      {
+        "clip": "B00_005",
+        "count": 0
+      },
+      {
+        "clip": "B00_006",
+        "count": 0
+      },
+      {
+        "clip": "B01_011",
+        "count": 1
+      },
+      {
+        "clip": "B01_012",
+        "count": 1
+      },
+      {
+        "clip": "B02_011",
+        "count": 2
+      },
+      {
+        "clip": "B02_012",
+        "count": 2
+      },
+      {
+        "clip": "B02_013",
+        "count": 2
+      },
+      {
+        "clip": "B02_014",
+        "count": 2
+      },
+      {
+        "clip": "B02_015",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "DEMO_5",
+    "name": "DEMO_5",
+    "steps": [
+      {
+        "clip": "B00_021",
+        "count": 0
+      },
+      {
+        "clip": "B00_022",
+        "count": 0
+      },
+      {
+        "clip": "B00_023",
+        "count": 0
+      },
+      {
+        "clip": "B01_029",
+        "count": 1
+      },
+      {
+        "clip": "B01_030",
+        "count": 1
+      },
+      {
+        "clip": "B02_037",
+        "count": 2
+      },
+      {
+        "clip": "B02_038",
+        "count": 2
+      },
+      {
+        "clip": "B02_039",
+        "count": 2
+      },
+      {
+        "clip": "B03_034",
+        "count": 3
+      },
+      {
+        "clip": "B03_035",
+        "count": 3
       }
     ]
   }

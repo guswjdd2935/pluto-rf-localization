@@ -196,8 +196,9 @@ class TinyCNN:
         return dict(auto=auto, count=count, probabilities=probabilities, zones=(indices + 1).tolist(),
                     xy=[self.coordinates[i] for i in indices])
 
-    def decode_route(self, observations, *, gate=True, backtrack=None):
+    def decode_route(self, observations, *, gate=True, backtrack=None, coordinates=None):
         """Decode only the observed prefix. A departure reopens the path back to the last empty room."""
+        coordinates = self.coordinates if coordinates is None else coordinates
         if backtrack is None:
             backtrack = gate
         counts = [obs[2] for obs in observations]
@@ -212,23 +213,23 @@ class TinyCNN:
             if count and mode == "neighbors" and count == last_count:
                 prob = smooth_zone_probabilities(raw, frames[-1]["probabilities"])
             frames.append(dict(auto=auto, count=count, probabilities=prob, steps=[],
-                               gate_xy=self.coordinates[GATE_ZONE - 1] if gate else None,
+                               gate_xy=coordinates[GATE_ZONE - 1] if gate else None,
                                entries=max(0, count-last_count), exits=max(0, last_count-count)))
             # Unique occupancy per zone: multiple crossings need separate, unobserved states.
             delta = 1 if count > last_count else -1
             if gate or backtrack:
                 for intermediate in range(last_count + delta, count, delta):
                     layers.append((intermediate, 0., mode == "one_step", True))
-            risk = location_risk(count, prob, self.coordinates)
+            risk = location_risk(count, prob, coordinates)
             if mode == "kalman":
                 if kalman is None:
                     kalman = KalmanLocations()
-                risk = kalman.location_loss(risk, count, self.coordinates)
+                risk = kalman.location_loss(risk, count, coordinates)
             else:
                 kalman = None
             layers.append((count, risk, mode == "one_step", False))
             if i >= last_exit or count == 0:
-                state, path = solve_block(layers, start_count, state, self.coordinates, i <= last_exit, gate)
+                state, path = solve_block(layers, start_count, state, coordinates, i <= last_exit, gate)
                 frame_index = i + 1 - sum(not step["inferred"] for step in path)
                 for step in path:
                     frame = frames[frame_index]

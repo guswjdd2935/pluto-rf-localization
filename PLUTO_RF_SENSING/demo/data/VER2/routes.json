@@ -4,64 +4,44 @@
     "name": "DEMO_1",
     "steps": [
       {
-        "clip": "DEMO_1_001"
+        "clip": "DEMO_1_001",
+        "count": 0
       },
       {
-        "clip": "DEMO_1_002"
+        "clip": "DEMO_1_002",
+        "count": 0
       },
       {
-        "clip": "DEMO_1_003"
+        "clip": "DEMO_1_003",
+        "count": 0
       },
       {
-        "clip": "DEMO_1_004"
+        "clip": "DEMO_1_004",
+        "count": 1
       },
       {
-        "clip": "DEMO_1_005"
+        "clip": "DEMO_1_005",
+        "count": 1
       },
       {
-        "clip": "DEMO_1_006"
+        "clip": "DEMO_1_006",
+        "count": 2
       },
       {
-        "clip": "DEMO_1_007"
+        "clip": "DEMO_1_007",
+        "count": 2
       },
       {
-        "clip": "DEMO_1_008"
+        "clip": "DEMO_1_008",
+        "count": 2
       },
       {
-        "clip": "DEMO_1_009"
+        "clip": "DEMO_1_009",
+        "count": 3
       },
       {
-        "clip": "DEMO_1_010"
-      },
-      {
-        "clip": "DEMO_1_011"
-      },
-      {
-        "clip": "DEMO_1_012"
-      },
-      {
-        "clip": "DEMO_1_013"
-      },
-      {
-        "clip": "DEMO_1_014"
-      },
-      {
-        "clip": "DEMO_1_015"
-      },
-      {
-        "clip": "DEMO_1_016"
-      },
-      {
-        "clip": "DEMO_1_017"
-      },
-      {
-        "clip": "DEMO_1_018"
-      },
-      {
-        "clip": "DEMO_1_019"
-      },
-      {
-        "clip": "DEMO_1_020"
+        "clip": "DEMO_1_010",
+        "count": 3
       }
     ]
   },
@@ -70,64 +50,44 @@
     "name": "DEMO_2",
     "steps": [
       {
-        "clip": "DEMO_2_001"
+        "clip": "DEMO_2_001",
+        "count": 0
       },
       {
-        "clip": "DEMO_2_002"
+        "clip": "DEMO_2_002",
+        "count": 0
       },
       {
-        "clip": "DEMO_2_003"
+        "clip": "DEMO_2_003",
+        "count": 0
       },
       {
-        "clip": "DEMO_2_004"
+        "clip": "DEMO_2_004",
+        "count": 1
       },
       {
-        "clip": "DEMO_2_005"
+        "clip": "DEMO_2_005",
+        "count": 1
       },
       {
-        "clip": "DEMO_2_006"
+        "clip": "DEMO_2_006",
+        "count": 2
       },
       {
-        "clip": "DEMO_2_007"
+        "clip": "DEMO_2_007",
+        "count": 2
       },
       {
-        "clip": "DEMO_2_008"
+        "clip": "DEMO_2_008",
+        "count": 2
       },
       {
-        "clip": "DEMO_2_009"
+        "clip": "DEMO_2_009",
+        "count": 2
       },
       {
-        "clip": "DEMO_2_010"
-      },
-      {
-        "clip": "DEMO_2_011"
-      },
-      {
-        "clip": "DEMO_2_012"
-      },
-      {
-        "clip": "DEMO_2_013"
-      },
-      {
-        "clip": "DEMO_2_014"
-      },
-      {
-        "clip": "DEMO_2_015"
-      },
-      {
-        "clip": "DEMO_2_016"
-      },
-      {
-        "clip": "DEMO_2_017"
-      },
-      {
-        "clip": "DEMO_2_018"
-      },
-      {
-        "clip": "DEMO_2_019"
-      },
-      {
-        "clip": "DEMO_2_020"
+        "clip": "DEMO_2_010",
+        "count": 2
       }
     ]
   },
@@ -136,100 +96,228 @@
     "name": "DEMO_5",
     "steps": [
       {
-        "clip": "DEMO_5_001"
+        "clip": "DEMO_5_001",
+        "count": 0
       },
       {
-        "clip": "DEMO_5_002"
+        "clip": "DEMO_5_002",
+        "count": 0
       },
       {
-        "clip": "DEMO_5_003"
+        "clip": "DEMO_5_003",
+        "count": 0
       },
       {
-        "clip": "DEMO_5_004"
+        "clip": "DEMO_5_004",
+        "count": 1
       },
       {
-        "clip": "DEMO_5_005"
+        "clip": "DEMO_5_005",
+        "count": 1
       },
       {
-        "clip": "DEMO_5_006"
+        "clip": "DEMO_5_006",
+        "count": 2
       },
       {
-        "clip": "DEMO_5_007"
+        "clip": "DEMO_5_007",
+        "count": 2
       },
       {
-        "clip": "DEMO_5_008"
+        "clip": "DEMO_5_008",
+        "count": 2
       },
       {
-        "clip": "DEMO_5_009"
+        "clip": "DEMO_5_009",
+        "count": 3
       },
       {
-        "clip": "DEMO_5_010"
+        "clip": "DEMO_5_010",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": "DEMO_3",
+    "name": "DEMO_3",
+    "steps": [
+      {
+        "clip": "DEMO_3_001",
+        "count": 0
       },
       {
-        "clip": "DEMO_5_011"
+        "clip": "DEMO_3_002",
+        "count": 0
       },
       {
-        "clip": "DEMO_5_012"
+        "clip": "DEMO_3_003",
+        "count": 0
       },
       {
-        "clip": "DEMO_5_013"
+        "clip": "DEMO_3_004",
+        "count": 1
       },
       {
-        "clip": "DEMO_5_014"
+        "clip": "DEMO_3_005",
+        "count": 1
       },
       {
-        "clip": "DEMO_5_015"
+        "clip": "DEMO_3_006",
+        "count": 2
       },
       {
-        "clip": "DEMO_5_016"
+        "clip": "DEMO_3_007",
+        "count": 2
       },
       {
-        "clip": "DEMO_5_017"
+        "clip": "DEMO_3_008",
+        "count": 3
       },
       {
-        "clip": "DEMO_5_018"
+        "clip": "DEMO_3_009",
+        "count": 3
       },
       {
-        "clip": "DEMO_5_019"
-      },
-      {
-        "clip": "DEMO_5_020"
+        "clip": "DEMO_3_010",
+        "count": 3
       }
     ]
   },
   {
     "id": "DEMO_7",
-    "name": "퇴장",
+    "name": "DEMO_7",
     "steps": [
       {
-        "clip": "DEMO_7_001"
+        "clip": "DEMO_7_001",
+        "count": 3
       },
       {
-        "clip": "DEMO_7_002"
+        "clip": "DEMO_7_002",
+        "count": 3
       },
       {
-        "clip": "DEMO_7_003"
+        "clip": "DEMO_7_003",
+        "count": 2
       },
       {
-        "clip": "DEMO_7_004"
+        "clip": "DEMO_7_004",
+        "count": 2
       },
       {
-        "clip": "DEMO_7_005"
+        "clip": "DEMO_7_005",
+        "count": 2
       },
       {
-        "clip": "DEMO_7_006"
+        "clip": "DEMO_7_006",
+        "count": 1
       },
       {
-        "clip": "DEMO_7_007"
+        "clip": "DEMO_7_007",
+        "count": 1
       },
       {
-        "clip": "DEMO_7_008"
+        "clip": "DEMO_7_008",
+        "count": 1
       },
       {
-        "clip": "DEMO_7_009"
+        "clip": "DEMO_7_009",
+        "count": 1
       },
       {
-        "clip": "DEMO_7_010"
+        "clip": "DEMO_7_010",
+        "count": 0
+      }
+    ]
+  },
+  {
+    "id": "DEMO_6",
+    "name": "DEMO_6",
+    "steps": [
+      {
+        "clip": "DEMO_6_001",
+        "count": 0
+      },
+      {
+        "clip": "DEMO_6_002",
+        "count": 1
+      },
+      {
+        "clip": "DEMO_6_003",
+        "count": 1
+      },
+      {
+        "clip": "DEMO_6_004",
+        "count": 1
+      },
+      {
+        "clip": "DEMO_6_005",
+        "count": 1
+      },
+      {
+        "clip": "DEMO_6_006",
+        "count": 1
+      },
+      {
+        "clip": "DEMO_6_007",
+        "count": 2
+      },
+      {
+        "clip": "DEMO_6_008",
+        "count": 2
+      },
+      {
+        "clip": "DEMO_6_009",
+        "count": 3
+      },
+      {
+        "clip": "DEMO_6_010",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": "DEMO_4",
+    "name": "DEMO_4",
+    "steps": [
+      {
+        "clip": "DEMO_4_001",
+        "count": 0
+      },
+      {
+        "clip": "DEMO_4_002",
+        "count": 0
+      },
+      {
+        "clip": "DEMO_4_003",
+        "count": 0
+      },
+      {
+        "clip": "DEMO_4_004",
+        "count": 1
+      },
+      {
+        "clip": "DEMO_4_005",
+        "count": 1
+      },
+      {
+        "clip": "DEMO_4_006",
+        "count": 1
+      },
+      {
+        "clip": "DEMO_4_007",
+        "count": 1
+      },
+      {
+        "clip": "DEMO_4_008",
+        "count": 2
+      },
+      {
+        "clip": "DEMO_4_009",
+        "count": 2
+      },
+      {
+        "clip": "DEMO_4_010",
+        "count": 2
       }
     ]
   }

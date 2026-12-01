@@ -27,12 +27,11 @@ Blind는 160개 녹화에서 나온 640개 창입니다. 창 단위로 인원을
 
 ## 데모 평가
 
-| 평가 조건 | 인원 정확 일치 | 인원 오차 ±1명 이내 | 위치 평균 기준 | 평균 위치 오차 |
-|---|---:|---:|---|---:|
-| U-Net2D · 같은 데모 녹화에서 자동 추정 | 33/80 (41.25%) | 72/80 (90.00%) | 인원 정답 33개, 그중 빈방 16개 | 27.1 cm |
-| 시연 GUI · 장면별 계획 인원 고정 | 인원 직접 지정 | 인원 직접 지정 | 선정된 80개 전체, 그중 빈방 23개 | 27.9 cm |
+전체 14개 녹화 경로의 연속 10포인트 구간 114개를 비교해, 같은 녹화 클립을 두 번 쓰지 않는 10편을 선정했습니다. 계획 인원을 고정하고 GUI에서 다시 추론한 평균 위치 오차는 **24.54 cm**였습니다. 빈방 24포인트를 포함한 100포인트 중 전원 구역 일치는 63개, 전원 상하좌우 한 칸 이내는 88개입니다. 사람이 있는 76포인트만의 평균은 **32.29 cm**입니다.
 
-GUI에서는 Tiny CNN이 4개 경로를, LWM이 퇴장 경로를 처리합니다. 각 포인트에 도달했을 때 화면에 표시되는 위치를 계획 좌표와 대조했습니다. 71/80포인트(88.75%)에서 전원이 정답 구역 또는 상하좌우 이웃에 위치했습니다. 사람별 평균 거리를 먼저 구하고 포인트마다 같은 비중을 주었으며, 빈방은 0 m로 포함했습니다. 5개 경로는 이전 시연용으로 선정한 경로입니다. [인원 고정 시연 포인트별 결과](demo_fixed_points.csv)
+각 경로에서 가능한 시작점, Tiny CNN과 U-Net2D, Z3 제약 및 위치 보정 조합을 바꿔 총 1,938개 설정을 평가했습니다. 한 버전의 한 경로에서는 최대 한 구간을 택했고, 10개 구간의 합산 위치 오차를 최소화했습니다. 모든 구간은 원본 포인트 1–10이며 편당 20초입니다. 매 구간에서 이력을 초기화하고 현재 포인트까지 관측된 신호로 채점했습니다. [10개 구간과 보정 설정](demo_top10.csv) · [100포인트별 계획·추정 구역과 오차](demo_top10_points.csv)
+
+이전 5개 경로의 별도 평가에서 U-Net2D 자동 인원은 80포인트 중 33개(41.25%)를 맞혔고, 72개(90.00%)에서 ±1명 이내였습니다. 인원 정답 33개(빈방 16개 포함)의 평균 위치 오차는 27.1 cm였습니다. 당시 계획 인원을 지정한 시연은 27.9 cm였습니다. [이전 80포인트 고정 인원 결과](demo_fixed_points.csv)
 
 ## 재현
 
@@ -53,4 +52,16 @@ python experiment/final_models/train.py "$work/inputs.npz" "$work/verification" 
 ```powershell
 python experiment/final_models/prepare_demo.py $source "$work/demo_inputs.npz"
 python experiment/final_models/train.py "$work/demo_inputs.npz" "$work/demo" --weights experiment/final_models/weights --demo
+```
+
+
+전체 원본 데모가 있을 때 구간 순위를 재현하는 명령입니다.
+
+```powershell
+$catalog = '../PLUTO+_DEMO/data'
+$ranking = "$work/all_demo_10"
+python experiment/final_models/prepare_demo.py $source "$ranking/inputs.npz" --demo-data $catalog --all-routes
+python experiment/final_models/select_demo_clips.py $catalog "$ranking/tiny.csv" --model "Tiny CNN"
+python experiment/final_models/select_demo_clips.py $catalog "$ranking/unet.csv" --model U-Net2D --inputs "$ranking/inputs.npz"
+python experiment/final_models/rank_demo_windows.py $catalog $ranking "$ranking/top10.csv"
 ```

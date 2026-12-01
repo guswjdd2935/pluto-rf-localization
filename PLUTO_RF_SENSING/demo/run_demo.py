@@ -15,12 +15,12 @@ from pathlib import Path
 from tkinter import ttk
 
 import numpy as np
-from display import AUTO_COUNT, Display
+from display import AUTO_COUNT, PLAN_COUNT, Display
 from recording import Recording
 
 
 ROOT = Path(__file__).resolve().parent
-TOP5 = "시연 시나리오"
+TOP10 = "TOP 10 · 인원 고정 시연"
 VERSIONS = {"VER1 · 편집본": "VER1", "VER2 · 현장 재수집": "VER2"}
 LOCATION_MODES = {"끄기": "off", "인접 구역 우선": "neighbors", "상하좌우 한 칸 제한": "one_step",
                   "칼만 위치·속도": "kalman"}
@@ -38,12 +38,26 @@ def load_lwm():
     return LWM()
 
 
-def infer_window(model_name, tiny, csi):
+@lru_cache(maxsize=1)
+def load_unet():
+    sys.path.insert(0, str(ROOT.parent / "experiment/final_models"))
+    from model.unet_replay import UNetReplay
+    return UNetReplay()
+
+
+def infer_window(model_name, tiny, csi, native=None):
+    if model_name == "U-Net2D":
+        return load_unet().predict(native)
     if model_name == "lwm":
         return load_lwm().predict(csi)
     if model_name == "Tiny CNN":
         return tiny.predict(csi)
     raise ValueError(f"지원하지 않는 시연 모델 · {model_name}")
+
+
+def load_native_inputs(version, route):
+    with np.load(ROOT / "data/unet_csi.npz", allow_pickle=False) as data:
+        return [data[f"{version}/{step['clip']}"] for step in route["steps"]]
 
 
 def load_windows(version, route):
@@ -93,16 +107,14 @@ class Demo:
         self.state = "대기"
         self.dirty = True
         self.closed = False
-        self.version = tk.StringVar(value=TOP5)
+        self.version = tk.StringVar(value=TOP10)
         self.scenario = tk.StringVar()
         self.note = tk.StringVar(value="추론 준비 중…")
         self.rec_note = tk.StringVar(value="")
         self.plan = tk.StringVar()
         self.library = {v:json.loads((ROOT/"data"/v/"routes.json").read_text(encoding="utf-8"))
                         for v in VERSIONS.values()}
-        self.top5 = json.loads((ROOT/"data"/"top5.json").read_text(encoding="utf-8"))
-        self.in_top5 = False
-        self.manual_location = ("끄기", True)
+        self.top10 = json.loads((ROOT/"data"/"top10.json").read_text(encoding="utf-8"))
         self.build_panel()
         self.set_version()
         root.bind("<F2>",lambda _: self.show_panel())
@@ -120,7 +132,7 @@ class Demo:
             w.pack(fill="x",pady=(2,1))
         label("데모 조작",size=19,bold=True)
         label("재생 목록")
-        self.versions = ttk.Combobox(body,state="readonly",values=(TOP5, *VERSIONS),textvariable=self.version)
+        self.versions = ttk.Combobox(body,state="readonly",values=(TOP10, *VERSIONS),textvariable=self.version)
         self.versions.pack(fill="x",ipady=3)
         self.versions.bind("<<ComboboxSelected>>",lambda _: self.set_version())
         label("시나리오")
@@ -171,42 +183,36 @@ class Demo:
         group = self.version.get()
         self.choices = {}
         self.presets = {}
-        if group == TOP5:
-            if not self.in_top5:
-                self.manual_location = self.location_mode.get(), self.gate_enabled.get()
-            for spec in self.top5:
+        if group == TOP10:
+            for rank, spec in enumerate(self.top10, 1):
                 route = next(r for r in self.library[spec["version"]] if r["id"] == spec["route"])
-                name = route["id"]
+                name = f"{rank:02} · {spec['version']} {route['id']} · {spec['first']}–{spec['last']}"
                 self.choices[name] = route
                 self.presets[name] = spec
             selected = 0
         else:
-            if self.in_top5:
-                self.location_mode.set(self.manual_location[0])
-                self.gate_enabled.set(self.manual_location[1])
             for route in sorted(self.library[VERSIONS[group]],key=lambda r: r["id"]):
                 name = route["id"]
                 if route["name"] != name:
                     name += " · "+route["name"]
-                self.choices[f"{name}   /   {len(route['steps'])}포인트"] = route
+                label = f"{name}   /   {len(route['steps'])}포인트"
+                self.choices[label] = route
+                self.presets[label] = next(s for s in self.top10
+                                           if s["version"] == VERSIONS[group] and s["route"] == route["id"])
             selected = next((i for i,r in enumerate(self.choices.values()) if r["id"]==previous),0)
-        self.in_top5 = group == TOP5
         self.routes.configure(values=list(self.choices))
         self.routes.current(selected)
         self.select_route()
 
     def select_route(self):
         route = self.choices[self.scenario.get()]
-        preset = self.presets.get(self.scenario.get())
-        if preset:
-            self.active_version = preset["version"]
-            self.model_name = preset["model"]
-            self.location_mode.set(next(k for k,v in LOCATION_MODES.items() if v == preset["method"]))
-            self.gate_enabled.set(preset["gate"] == "on")
-        else:
-            self.active_version = VERSIONS[self.version.get()]
-            self.model_name = "Tiny CNN"
-        self.count_mode.set(AUTO_COUNT)
+        preset = self.presets[self.scenario.get()]
+        self.active_version = preset["version"]
+        self.model_name = preset["model"]
+        self.location_mode.set(next(k for k, v in LOCATION_MODES.items() if v == preset["method"]))
+        self.gate_enabled.set(preset["gate"] == "on")
+        self.active_route = route
+        self.count_mode.set(PLAN_COUNT)
         self.renderer.select(route, self.active_version)
         self.plan.set(f"{len(route['steps'])}포인트 · {len(route['steps'])*WINDOW:.0f}초")
         self.reset_view()
@@ -214,10 +220,14 @@ class Demo:
     def apply_settings(self, point_index):
         result = self.raw_prediction
         mode = self.count_mode.get()
-        count = result["auto"] if mode == AUTO_COUNT else mode
+        if mode == PLAN_COUNT:
+            count = self.active_route["steps"][point_index]["count"]
+        else:
+            count = result["auto"] if mode == AUTO_COUNT else mode
         correction = LOCATION_MODES[self.location_mode.get()]
         self.observations[point_index:] = [(result["auto"], result["probabilities"], count, correction)]
-        frames = self.model.decode_route(self.observations, gate=self.gate_enabled.get())
+        frames = self.model.decode_route(self.observations, gate=self.gate_enabled.get(),
+                                         coordinates=result.get("coordinates"))
         revised = sum(old["steps"] != new["steps"]
                       for old, new in zip(self.renderer.position_frames, frames[:-1]))
         self.renderer.position_frames = frames
@@ -252,6 +262,8 @@ class Demo:
         self.reset_view()
         route = self.choices[self.scenario.get()]
         try:
+            self.native = (load_native_inputs(self.active_version, route) if self.model_name == "U-Net2D"
+                           else [None] * len(route["steps"]))
             self.windows = load_windows(self.active_version, route)
         except (OSError,ValueError,KeyError) as exc:
             self.note.set(f"데이터 오류 · {exc}")
@@ -282,7 +294,7 @@ class Demo:
         self.history = np.concatenate((prior[self.sampled:],heat[:self.sampled]))
         self.note.set(f"{self.index+1} / {len(self.windows)} 포인트   ·   {self.elapsed:.1f}초")
         if t>=WINDOW and self.future is None:
-            self.future = self.pool.submit(infer_window, self.model_name, self.model, csi)
+            self.future = self.pool.submit(infer_window, self.model_name, self.model, csi, self.native[self.index])
         if self.future is not None and self.future.done():
             self.raw_prediction = self.future.result()
             self.result = self.apply_settings(self.index)

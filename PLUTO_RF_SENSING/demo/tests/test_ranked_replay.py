@@ -1,3 +1,4 @@
+import csv
 import json
 import sys
 import unittest
@@ -7,14 +8,16 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from run_demo import infer_window, load_model, load_windows
+from run_demo import infer_window, load_model, load_native_inputs, load_windows
 
 
 class StreamReplayTests(unittest.TestCase):
-    def test_five_recorded_streams_run_without_ground_truth(self):
+    def test_ten_recorded_streams_use_planned_counts_and_measured_csi(self):
         data = ROOT / "data"
-        specs = json.loads((data / "top5.json").read_text(encoding="utf-8"))
-        self.assertEqual(len({s["route"] for s in specs}), 5)
+        specs = json.loads((data / "top10.json").read_text(encoding="utf-8"))
+        self.assertEqual(len({(s["version"], s["route"]) for s in specs}), 10)
+        with (ROOT.parent / "experiment/final_models/demo_top10_points.csv").open(encoding="utf-8") as file:
+            expected = {(r["version"], r["clip"]): r for r in csv.DictReader(file)}
         decoder = load_model()
         total = 0
         for version in ("VER1", "VER2"):
@@ -24,20 +27,27 @@ class StreamReplayTests(unittest.TestCase):
             clips = set()
             for route in routes:
                 spec = selected[route["id"]]
+                self.assertEqual(len(route["steps"]), 10)
+                native = load_native_inputs(version, route) if spec["model"] == "U-Net2D" else [None]*10
                 observations = []
-                for step, (csi, heat, arrival) in zip(route["steps"], load_windows(version, route), strict=True):
-                    self.assertEqual(set(step), {"clip"})
+                for step, (csi, heat, arrival), image in zip(route["steps"], load_windows(version, route), native, strict=True):
+                    self.assertEqual(set(step), {"clip", "count"})
                     self.assertNotIn(step["clip"], clips)
                     clips.add(step["clip"])
                     self.assertEqual(heat.shape, (40, 256))
                     self.assertEqual(len(arrival), 40)
-                    result = infer_window(spec["model"], decoder, csi)
-                    count = result["auto"]
-                    observations.append((count, result["probabilities"], count, spec["method"]))
-                    frame = decoder.decode_route(observations, gate=spec["gate"]=="on")[-1]
+                    result = infer_window(spec["model"], decoder, csi, image)
+                    count = step["count"]
+                    observations.append((result["auto"], result["probabilities"], count, spec["method"]))
+                    frame = decoder.decode_route(observations, gate=spec["gate"]=="on",
+                                                 coordinates=result.get("coordinates"))[-1]
+                    ref = expected[version, step["clip"]]
+                    self.assertEqual(count, int(ref["fixed_count"]))
+                    if decoder.device.type == "cuda":
+                        self.assertEqual(sorted(frame["zones"]), [int(z) for z in ref["pred_zones"].split()])
                     self.assertEqual(frame["count"], len(frame["xy"]))
                     self.assertEqual(frame["count"], count)
                     self.assertTrue(np.all(np.isfinite(frame["xy"])))
                     total += 1
             self.assertEqual(clips, {f.stem for f in (data/version/"clips").glob("*.npz")})
-        self.assertEqual(total, 80)
+        self.assertEqual(total, 100)

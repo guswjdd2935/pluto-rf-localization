@@ -19,12 +19,12 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def demo_jobs(project, demo):
-    presets = read(demo / "top5.json")
+def demo_jobs(project, demo, all_routes=False):
+    presets = [] if all_routes else read(demo / "top10.json")
     for version, source in (("VER1", "dataset"), ("VER2", "demo_data")):
         base = demo / version
         routes = {r["id"]: r["steps"] for r in read(base / "routes.json")}
-        wanted = [r["route"] for r in presets if r["version"] == version]
+        wanted = list(routes) if all_routes else [r["route"] for r in presets if r["version"] == version]
         clips = {step["clip"] for route in wanted for step in routes[route]}
         folder = project / source
         originals = {}
@@ -101,8 +101,9 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--demo-data", type=Path, default=HERE.parents[1]/"demo/data")
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--all-routes", action="store_true", help="Include every route in both version catalogs")
     args = parser.parse_args()
-    jobs = list(demo_jobs(args.project, args.demo_data))
+    jobs = list(demo_jobs(args.project, args.demo_data, args.all_routes))
     with ProcessPoolExecutor(args.workers) as pool:
         collected = []
         for item in pool.map(extract, jobs):

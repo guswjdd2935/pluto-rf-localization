@@ -1,0 +1,45 @@
+"""Find ten disjoint replay segments with minimum total fixed-count location error."""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.optimize import Bounds, LinearConstraint, milp
+
+
+def select(catalog, results):
+    scores = pd.concat([pd.read_csv(results / name) for name in ("tiny.csv", "unet.csv")])
+    modes = ["off", "top_k", "neighbors", "one_step", "kalman"]
+    scores["mode_order"] = scores.method.map(modes.index)
+    scores = scores.sort_values(
+        ["error_m", "near", "exact", "gate", "mode_order", "version", "route", "first", "model"],
+        ascending=[True, False, False, True, True, True, True, True, True], kind="stable")
+    windows = scores.drop_duplicates(["version", "route", "first"]).reset_index(drop=True)
+    routes = {(v, route["id"]): route["steps"] for v in ("VER1", "VER2")
+              for route in json.loads((catalog / v / "routes.json").read_text(encoding="utf-8"))}
+    groups, clips = [], []
+    for row in windows.itertuples():
+        group = row.version, row.route
+        groups.append(group)
+        steps = routes[group][row.first - 1:row.last]
+        if len(steps) != 10:
+            raise ValueError(f"Expected ten consecutive points in {group}")
+        clips.append([(row.version, step["clip"]) for step in steps])
+    capacity = [[group == key for group in groups] for key in sorted(set(groups))]
+    capacity.extend([[segment.count(key) for segment in clips] for key in sorted(set().union(*clips))])
+    result = milp(windows.error_m.to_numpy(), integrality=np.ones(len(windows)), bounds=Bounds(0, 1),
+                  constraints=[LinearConstraint(np.ones(len(windows)), 10, 10),
+                               LinearConstraint(capacity, 0, 1)], options={"mip_rel_gap": 0})
+    if not result.success:
+        raise RuntimeError(result.message)
+    return windows.loc[result.x > .5].drop(columns="mode_order").sort_values("error_m")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("catalog", type=Path)
+    parser.add_argument("results", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    select(args.catalog, args.results).to_csv(args.output, index=False, float_format="%.10f")
