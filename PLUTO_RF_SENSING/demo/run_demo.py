@@ -17,6 +17,7 @@ from tkinter import ttk
 import numpy as np
 from display import AUTO_COUNT, PLAN_COUNT, Display
 from recording import Recording
+from demo_scores import show_scores
 
 
 ROOT = Path(__file__).resolve().parent
@@ -131,7 +132,12 @@ class Demo:
                          justify="left",wraplength=305,font=("Malgun Gothic",size,"bold" if bold else "normal"))
             w.pack(fill="x",pady=(2,1))
         label("데모 조작",size=19,bold=True)
-        label("재생 목록")
+        header = tk.Frame(body, bg="#f1f5f5")
+        header.pack(fill="x")
+        tk.Label(header, text="재생 목록", bg="#f1f5f5", fg="#294653",
+                 font=("Malgun Gothic", 11)).pack(side="left")
+        ttk.Button(header, text="TOP 10 평가표",
+                   command=lambda: show_scores(self.panel, ROOT.parent / "experiment/final_models/demo_top10.csv", self.top10)).pack(side="right")
         self.versions = ttk.Combobox(body,state="readonly",values=(TOP10, *VERSIONS),textvariable=self.version)
         self.versions.pack(fill="x",ipady=3)
         self.versions.bind("<<ComboboxSelected>>",lambda _: self.set_version())
