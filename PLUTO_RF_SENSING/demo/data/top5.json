@@ -1,0 +1,42 @@
+[
+  {
+    "route": "DEMO_6",
+    "version": "VER1",
+    "model": "Tiny CNN",
+    "count_mode": "fixed",
+    "gate": "on",
+    "method": "off"
+  },
+  {
+    "route": "DEMO_7",
+    "version": "VER2",
+    "model": "lwm",
+    "count_mode": "fixed",
+    "gate": "on",
+    "method": "off"
+  },
+  {
+    "route": "DEMO_2",
+    "version": "VER2",
+    "model": "Tiny CNN",
+    "count_mode": "fixed",
+    "gate": "off",
+    "method": "off"
+  },
+  {
+    "route": "DEMO_1",
+    "version": "VER2",
+    "model": "Tiny CNN",
+    "count_mode": "fixed",
+    "gate": "on",
+    "method": "off"
+  },
+  {
+    "route": "DEMO_5",
+    "version": "VER2",
+    "model": "Tiny CNN",
+    "count_mode": "fixed",
+    "gate": "on",
+    "method": "one_step"
+  }
+]

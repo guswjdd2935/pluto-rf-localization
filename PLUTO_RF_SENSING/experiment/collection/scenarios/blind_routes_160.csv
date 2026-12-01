@@ -1,0 +1,281 @@
+﻿장면 ID,블록,분할,인원수,구역 조합,유형,참여자,"계획 좌표 (x/W,y/D)·방향",안정화 초,기록 초,배치 안전 승인,수집 상태,실제 버스트 N,제외/재측정 사유,구역별 인원수 Z1~Z9,점유 비트 Z1~Z9
+B00_001,B00,blind,0,빈방,blind_route_1_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_002,B00,blind,0,빈방,blind_route_1_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_003,B00,blind,0,빈방,blind_route_1_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_004,B00,blind,0,빈방,blind_route_1_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_005,B00,blind,0,빈방,blind_route_1_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_006,B00,blind,0,빈방,blind_route_1_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_007,B00,blind,0,빈방,blind_route_1_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_008,B00,blind,0,빈방,blind_route_1_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_009,B00,blind,0,빈방,blind_route_1_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_010,B00,blind,0,빈방,blind_route_1_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_011,B00,blind,0,빈방,blind_route_2_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_012,B00,blind,0,빈방,blind_route_2_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_013,B00,blind,0,빈방,blind_route_2_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_014,B00,blind,0,빈방,blind_route_2_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_015,B00,blind,0,빈방,blind_route_2_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_016,B00,blind,0,빈방,blind_route_2_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_017,B00,blind,0,빈방,blind_route_2_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_018,B00,blind,0,빈방,blind_route_2_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_019,B00,blind,0,빈방,blind_route_2_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_020,B00,blind,0,빈방,blind_route_2_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_021,B00,blind,0,빈방,blind_route_3_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_022,B00,blind,0,빈방,blind_route_3_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_023,B00,blind,0,빈방,blind_route_3_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_024,B00,blind,0,빈방,blind_route_3_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_025,B00,blind,0,빈방,blind_route_3_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_026,B00,blind,0,빈방,blind_route_3_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_027,B00,blind,0,빈방,blind_route_3_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_028,B00,blind,0,빈방,blind_route_3_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_029,B00,blind,0,빈방,blind_route_3_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_030,B00,blind,0,빈방,blind_route_3_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_031,B00,blind,0,빈방,blind_route_4_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_032,B00,blind,0,빈방,blind_route_4_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_033,B00,blind,0,빈방,blind_route_4_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_034,B00,blind,0,빈방,blind_route_4_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_035,B00,blind,0,빈방,blind_route_4_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_036,B00,blind,0,빈방,blind_route_4_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_037,B00,blind,0,빈방,blind_route_4_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_038,B00,blind,0,빈방,blind_route_4_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_039,B00,blind,0,빈방,blind_route_4_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_040,B00,blind,0,빈방,blind_route_4_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B01_001,B01,blind,1,Z1,blind_route_1_static_waypoint,A,"A: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,0,0,0,0",100000000
+B01_002,B01,blind,1,Z2,blind_route_1_static_waypoint,A,"A: (0.5000W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,0,0,0",010000000
+B01_003,B01,blind,1,Z5,blind_route_1_static_waypoint,A,"A: (0.5000W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,1,0,0,0,0",000010000
+B01_004,B01,blind,1,Z2,blind_route_1_static_waypoint,A,"A: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,0,0,0",010000000
+B01_005,B01,blind,1,Z3,blind_route_1_static_waypoint,A,"A: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,1,0,0,0,0,0,0",001000000
+B01_006,B01,blind,1,Z6,blind_route_1_static_waypoint,A,"A: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,1,0,0,0",000001000
+B01_007,B01,blind,1,Z9,blind_route_1_static_waypoint,A,"A: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,1",000000001
+B01_008,B01,blind,1,Z8,blind_route_1_static_waypoint,A,"A: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,1,0",000000010
+B01_009,B01,blind,1,Z7,blind_route_1_static_waypoint,A,"A: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,1,0,0",000000100
+B01_010,B01,blind,1,Z4,blind_route_1_static_waypoint,A,"A: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,0,0,0,0,0",000100000
+B01_011,B01,blind,1,Z3,blind_route_2_static_waypoint,A,"A: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,1,0,0,0,0,0,0",001000000
+B01_012,B01,blind,1,Z6,blind_route_2_static_waypoint,A,"A: (0.8333W, 0.5000D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,1,0,0,0",000001000
+B01_013,B01,blind,1,Z5,blind_route_2_static_waypoint,A,"A: (0.5000W, 0.5000D), 90°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,1,0,0,0,0",000010000
+B01_014,B01,blind,1,Z6,blind_route_2_static_waypoint,A,"A: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,1,0,0,0",000001000
+B01_015,B01,blind,1,Z9,blind_route_2_static_waypoint,A,"A: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,1",000000001
+B01_016,B01,blind,1,Z8,blind_route_2_static_waypoint,A,"A: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,1,0",000000010
+B01_017,B01,blind,1,Z7,blind_route_2_static_waypoint,A,"A: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,1,0,0",000000100
+B01_018,B01,blind,1,Z4,blind_route_2_static_waypoint,A,"A: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,0,0,0,0,0",000100000
+B01_019,B01,blind,1,Z1,blind_route_2_static_waypoint,A,"A: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,0,0,0,0",100000000
+B01_020,B01,blind,1,Z2,blind_route_2_static_waypoint,A,"A: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,0,0,0",010000000
+B01_021,B01,blind,1,Z9,blind_route_3_static_waypoint,A,"A: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,1",000000001
+B01_022,B01,blind,1,Z8,blind_route_3_static_waypoint,A,"A: (0.5000W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,1,0",000000010
+B01_023,B01,blind,1,Z5,blind_route_3_static_waypoint,A,"A: (0.5000W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,1,0,0,0,0",000010000
+B01_024,B01,blind,1,Z8,blind_route_3_static_waypoint,A,"A: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,1,0",000000010
+B01_025,B01,blind,1,Z7,blind_route_3_static_waypoint,A,"A: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,1,0,0",000000100
+B01_026,B01,blind,1,Z4,blind_route_3_static_waypoint,A,"A: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,0,0,0,0,0",000100000
+B01_027,B01,blind,1,Z1,blind_route_3_static_waypoint,A,"A: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,0,0,0,0",100000000
+B01_028,B01,blind,1,Z2,blind_route_3_static_waypoint,A,"A: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,0,0,0",010000000
+B01_029,B01,blind,1,Z3,blind_route_3_static_waypoint,A,"A: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,1,0,0,0,0,0,0",001000000
+B01_030,B01,blind,1,Z6,blind_route_3_static_waypoint,A,"A: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,1,0,0,0",000001000
+B01_031,B01,blind,1,Z7,blind_route_4_static_waypoint,A,"A: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,1,0,0",000000100
+B01_032,B01,blind,1,Z4,blind_route_4_static_waypoint,A,"A: (0.1667W, 0.5000D), 90°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,0,0,0,0,0",000100000
+B01_033,B01,blind,1,Z5,blind_route_4_static_waypoint,A,"A: (0.5000W, 0.5000D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,1,0,0,0,0",000010000
+B01_034,B01,blind,1,Z4,blind_route_4_static_waypoint,A,"A: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,0,0,0,0,0",000100000
+B01_035,B01,blind,1,Z1,blind_route_4_static_waypoint,A,"A: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,0,0,0,0",100000000
+B01_036,B01,blind,1,Z2,blind_route_4_static_waypoint,A,"A: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,0,0,0",010000000
+B01_037,B01,blind,1,Z3,blind_route_4_static_waypoint,A,"A: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,1,0,0,0,0,0,0",001000000
+B01_038,B01,blind,1,Z6,blind_route_4_static_waypoint,A,"A: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,1,0,0,0",000001000
+B01_039,B01,blind,1,Z9,blind_route_4_static_waypoint,A,"A: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,1",000000001
+B01_040,B01,blind,1,Z8,blind_route_4_static_waypoint,A,"A: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,1,0",000000010
+B02_001,B02,blind,2,Z1+Z2,blind_route_1_static_waypoint,A/B,"A: (0.1667W, 0.1667D), 90°
+B: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,1,0,0,0,0,0,0,0",110000000
+B02_002,B02,blind,2,Z2+Z3,blind_route_1_static_waypoint,A/B,"A: (0.5000W, 0.1667D), 0°
+B: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,1,1,0,0,0,0,0,0",011000000
+B02_003,B02,blind,2,Z5+Z6,blind_route_1_static_waypoint,A/B,"A: (0.5000W, 0.5000D), 180°
+B: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,1,1,0,0,0",000011000
+B02_004,B02,blind,2,Z2+Z9,blind_route_1_static_waypoint,A/B,"A: (0.5000W, 0.1667D), 90°
+B: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,0,0,1",010000001
+B02_005,B02,blind,2,Z3+Z8,blind_route_1_static_waypoint,A/B,"A: (0.8333W, 0.1667D), 0°
+B: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,1,0,0,0,0,1,0",001000010
+B02_006,B02,blind,2,Z6+Z7,blind_route_1_static_waypoint,A/B,"A: (0.8333W, 0.5000D), 0°
+B: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,1,1,0,0",000001100
+B02_007,B02,blind,2,Z9+Z4,blind_route_1_static_waypoint,A/B,"A: (0.8333W, 0.8333D), 270°
+B: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,0,0,0,0,1",000100001
+B02_008,B02,blind,2,Z8+Z1,blind_route_1_static_waypoint,A/B,"A: (0.5000W, 0.8333D), 270°
+B: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,0,0,1,0",100000010
+B02_009,B02,blind,2,Z7+Z2,blind_route_1_static_waypoint,A/B,"A: (0.1667W, 0.8333D), 180°
+B: (0.5000W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,1,0,0",010000100
+B02_010,B02,blind,2,Z4+Z5,blind_route_1_static_waypoint,A/B,"A: (0.1667W, 0.5000D), 180°
+B: (0.5000W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,1,0,0,0,0",000110000
+B02_011,B02,blind,2,Z3+Z6,blind_route_2_static_waypoint,A/B,"A: (0.8333W, 0.1667D), 0°
+B: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,1,0,0,1,0,0,0",001001000
+B02_012,B02,blind,2,Z6+Z9,blind_route_2_static_waypoint,A/B,"A: (0.8333W, 0.5000D), 270°
+B: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,1,0,0,1",000001001
+B02_013,B02,blind,2,Z5+Z8,blind_route_2_static_waypoint,A/B,"A: (0.5000W, 0.5000D), 90°
+B: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,1,0,0,1,0",000010010
+B02_014,B02,blind,2,Z6+Z7,blind_route_2_static_waypoint,A/B,"A: (0.8333W, 0.5000D), 0°
+B: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,1,1,0,0",000001100
+B02_015,B02,blind,2,Z9+Z4,blind_route_2_static_waypoint,A/B,"A: (0.8333W, 0.8333D), 270°
+B: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,0,0,0,0,1",000100001
+B02_016,B02,blind,2,Z8+Z1,blind_route_2_static_waypoint,A/B,"A: (0.5000W, 0.8333D), 270°
+B: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,0,0,1,0",100000010
+B02_017,B02,blind,2,Z7+Z2,blind_route_2_static_waypoint,A/B,"A: (0.1667W, 0.8333D), 180°
+B: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,1,0,0",010000100
+B02_018,B02,blind,2,Z4+Z3,blind_route_2_static_waypoint,A/B,"A: (0.1667W, 0.5000D), 180°
+B: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,1,1,0,0,0,0,0",001100000
+B02_019,B02,blind,2,Z1+Z6,blind_route_2_static_waypoint,A/B,"A: (0.1667W, 0.1667D), 90°
+B: (0.8333W, 0.5000D), 270°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,1,0,0,0",100001000
+B02_020,B02,blind,2,Z2+Z5,blind_route_2_static_waypoint,A/B,"A: (0.5000W, 0.1667D), 90°
+B: (0.5000W, 0.5000D), 90°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,1,0,0,0,0",010010000
+B02_021,B02,blind,2,Z9+Z8,blind_route_3_static_waypoint,A/B,"A: (0.8333W, 0.8333D), 270°
+B: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,1,1",000000011
+B02_022,B02,blind,2,Z8+Z7,blind_route_3_static_waypoint,A/B,"A: (0.5000W, 0.8333D), 180°
+B: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,1,1,0",000000110
+B02_023,B02,blind,2,Z5+Z4,blind_route_3_static_waypoint,A/B,"A: (0.5000W, 0.5000D), 0°
+B: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,1,0,0,0,0",000110000
+B02_024,B02,blind,2,Z8+Z1,blind_route_3_static_waypoint,A/B,"A: (0.5000W, 0.8333D), 270°
+B: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,0,0,1,0",100000010
+B02_025,B02,blind,2,Z7+Z2,blind_route_3_static_waypoint,A/B,"A: (0.1667W, 0.8333D), 180°
+B: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,1,0,0",010000100
+B02_026,B02,blind,2,Z4+Z3,blind_route_3_static_waypoint,A/B,"A: (0.1667W, 0.5000D), 180°
+B: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,1,1,0,0,0,0,0",001100000
+B02_027,B02,blind,2,Z1+Z6,blind_route_3_static_waypoint,A/B,"A: (0.1667W, 0.1667D), 90°
+B: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,1,0,0,0",100001000
+B02_028,B02,blind,2,Z2+Z9,blind_route_3_static_waypoint,A/B,"A: (0.5000W, 0.1667D), 90°
+B: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,0,0,1",010000001
+B02_029,B02,blind,2,Z3+Z8,blind_route_3_static_waypoint,A/B,"A: (0.8333W, 0.1667D), 0°
+B: (0.5000W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,1,0,0,0,0,1,0",001000010
+B02_030,B02,blind,2,Z6+Z5,blind_route_3_static_waypoint,A/B,"A: (0.8333W, 0.5000D), 0°
+B: (0.5000W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,1,1,0,0,0",000011000
+B02_031,B02,blind,2,Z7+Z4,blind_route_4_static_waypoint,A/B,"A: (0.1667W, 0.8333D), 180°
+B: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,0,0,1,0,0",000100100
+B02_032,B02,blind,2,Z4+Z1,blind_route_4_static_waypoint,A/B,"A: (0.1667W, 0.5000D), 90°
+B: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,0,1,0,0,0,0,0",100100000
+B02_033,B02,blind,2,Z5+Z2,blind_route_4_static_waypoint,A/B,"A: (0.5000W, 0.5000D), 270°
+B: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,1,0,0,0,0",010010000
+B02_034,B02,blind,2,Z4+Z3,blind_route_4_static_waypoint,A/B,"A: (0.1667W, 0.5000D), 180°
+B: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,1,1,0,0,0,0,0",001100000
+B02_035,B02,blind,2,Z1+Z6,blind_route_4_static_waypoint,A/B,"A: (0.1667W, 0.1667D), 90°
+B: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,1,0,0,0",100001000
+B02_036,B02,blind,2,Z2+Z9,blind_route_4_static_waypoint,A/B,"A: (0.5000W, 0.1667D), 90°
+B: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,0,0,1",010000001
+B02_037,B02,blind,2,Z3+Z8,blind_route_4_static_waypoint,A/B,"A: (0.8333W, 0.1667D), 0°
+B: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,1,0,0,0,0,1,0",001000010
+B02_038,B02,blind,2,Z6+Z7,blind_route_4_static_waypoint,A/B,"A: (0.8333W, 0.5000D), 0°
+B: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,1,1,0,0",000001100
+B02_039,B02,blind,2,Z9+Z4,blind_route_4_static_waypoint,A/B,"A: (0.8333W, 0.8333D), 270°
+B: (0.1667W, 0.5000D), 90°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,0,0,0,0,1",000100001
+B02_040,B02,blind,2,Z8+Z5,blind_route_4_static_waypoint,A/B,"A: (0.5000W, 0.8333D), 270°
+B: (0.5000W, 0.5000D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,1,0,0,1,0",000010010
+B03_001,B03,blind,3,Z1+Z2+Z9,blind_route_1_static_waypoint,A/B/C,"A: (0.1667W, 0.1667D), 90°
+B: (0.5000W, 0.1667D), 90°
+C: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"1,1,0,0,0,0,0,0,1",110000001
+B03_002,B03,blind,3,Z2+Z3+Z8,blind_route_1_static_waypoint,A/B/C,"A: (0.5000W, 0.1667D), 0°
+B: (0.8333W, 0.1667D), 0°
+C: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,1,1,0,0,0,0,1,0",011000010
+B03_003,B03,blind,3,Z5+Z6+Z7,blind_route_1_static_waypoint,A/B/C,"A: (0.5000W, 0.5000D), 180°
+B: (0.8333W, 0.5000D), 0°
+C: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,1,1,1,0,0",000011100
+B03_004,B03,blind,3,Z2+Z9+Z4,blind_route_1_static_waypoint,A/B/C,"A: (0.5000W, 0.1667D), 90°
+B: (0.8333W, 0.8333D), 270°
+C: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,1,0,1,0,0,0,0,1",010100001
+B03_005,B03,blind,3,Z3+Z8+Z1,blind_route_1_static_waypoint,A/B/C,"A: (0.8333W, 0.1667D), 0°
+B: (0.5000W, 0.8333D), 270°
+C: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,1,0,0,0,0,1,0",101000010
+B03_006,B03,blind,3,Z6+Z7+Z2,blind_route_1_static_waypoint,A/B/C,"A: (0.8333W, 0.5000D), 0°
+B: (0.1667W, 0.8333D), 180°
+C: (0.5000W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,1,1,0,0",010001100
+B03_007,B03,blind,3,Z9+Z4+Z5,blind_route_1_static_waypoint,A/B/C,"A: (0.8333W, 0.8333D), 270°
+B: (0.1667W, 0.5000D), 180°
+C: (0.5000W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,1,0,0,0,1",000110001
+B03_008,B03,blind,3,Z8+Z1+Z2,blind_route_1_static_waypoint,A/B/C,"A: (0.5000W, 0.8333D), 270°
+B: (0.1667W, 0.1667D), 90°
+C: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,1,0,0,0,0,0,1,0",110000010
+B03_009,B03,blind,3,Z7+Z2+Z3,blind_route_1_static_waypoint,A/B/C,"A: (0.1667W, 0.8333D), 180°
+B: (0.5000W, 0.1667D), 0°
+C: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,1,1,0,0,0,1,0,0",011000100
+B03_010,B03,blind,3,Z4+Z5+Z6,blind_route_1_static_waypoint,A/B/C,"A: (0.1667W, 0.5000D), 180°
+B: (0.5000W, 0.5000D), 180°
+C: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,1,1,0,0,0",000111000
+B03_011,B03,blind,3,Z3+Z6+Z7,blind_route_2_static_waypoint,A/B/C,"A: (0.8333W, 0.1667D), 0°
+B: (0.8333W, 0.5000D), 0°
+C: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,1,0,0,1,1,0,0",001001100
+B03_012,B03,blind,3,Z6+Z9+Z4,blind_route_2_static_waypoint,A/B/C,"A: (0.8333W, 0.5000D), 270°
+B: (0.8333W, 0.8333D), 270°
+C: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,0,1,0,0,1",000101001
+B03_013,B03,blind,3,Z5+Z8+Z1,blind_route_2_static_waypoint,A/B/C,"A: (0.5000W, 0.5000D), 90°
+B: (0.5000W, 0.8333D), 270°
+C: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,1,0,0,1,0",100010010
+B03_014,B03,blind,3,Z6+Z7+Z2,blind_route_2_static_waypoint,A/B/C,"A: (0.8333W, 0.5000D), 0°
+B: (0.1667W, 0.8333D), 180°
+C: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,1,1,0,0",010001100
+B03_015,B03,blind,3,Z9+Z4+Z3,blind_route_2_static_waypoint,A/B/C,"A: (0.8333W, 0.8333D), 270°
+B: (0.1667W, 0.5000D), 180°
+C: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,1,1,0,0,0,0,1",001100001
+B03_016,B03,blind,3,Z8+Z1+Z6,blind_route_2_static_waypoint,A/B/C,"A: (0.5000W, 0.8333D), 270°
+B: (0.1667W, 0.1667D), 90°
+C: (0.8333W, 0.5000D), 270°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,1,0,1,0",100001010
+B03_017,B03,blind,3,Z7+Z2+Z5,blind_route_2_static_waypoint,A/B/C,"A: (0.1667W, 0.8333D), 180°
+B: (0.5000W, 0.1667D), 90°
+C: (0.5000W, 0.5000D), 90°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,1,0,1,0,0",010010100
+B03_018,B03,blind,3,Z4+Z3+Z6,blind_route_2_static_waypoint,A/B/C,"A: (0.1667W, 0.5000D), 180°
+B: (0.8333W, 0.1667D), 0°
+C: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,1,1,0,1,0,0,0",001101000
+B03_019,B03,blind,3,Z1+Z6+Z9,blind_route_2_static_waypoint,A/B/C,"A: (0.1667W, 0.1667D), 90°
+B: (0.8333W, 0.5000D), 270°
+C: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,1,0,0,1",100001001
+B03_020,B03,blind,3,Z2+Z5+Z8,blind_route_2_static_waypoint,A/B/C,"A: (0.5000W, 0.1667D), 90°
+B: (0.5000W, 0.5000D), 90°
+C: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,1,0,0,1,0",010010010
+B03_021,B03,blind,3,Z9+Z8+Z1,blind_route_3_static_waypoint,A/B/C,"A: (0.8333W, 0.8333D), 270°
+B: (0.5000W, 0.8333D), 270°
+C: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,0,0,1,1",100000011
+B03_022,B03,blind,3,Z8+Z7+Z2,blind_route_3_static_waypoint,A/B/C,"A: (0.5000W, 0.8333D), 180°
+B: (0.1667W, 0.8333D), 180°
+C: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,1,1,0",010000110
+B03_023,B03,blind,3,Z5+Z4+Z3,blind_route_3_static_waypoint,A/B/C,"A: (0.5000W, 0.5000D), 0°
+B: (0.1667W, 0.5000D), 180°
+C: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,1,1,1,0,0,0,0",001110000
+B03_024,B03,blind,3,Z8+Z1+Z6,blind_route_3_static_waypoint,A/B/C,"A: (0.5000W, 0.8333D), 270°
+B: (0.1667W, 0.1667D), 90°
+C: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,1,0,1,0",100001010
+B03_025,B03,blind,3,Z7+Z2+Z9,blind_route_3_static_waypoint,A/B/C,"A: (0.1667W, 0.8333D), 180°
+B: (0.5000W, 0.1667D), 90°
+C: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,1,0,1",010000101
+B03_026,B03,blind,3,Z4+Z3+Z8,blind_route_3_static_waypoint,A/B/C,"A: (0.1667W, 0.5000D), 180°
+B: (0.8333W, 0.1667D), 0°
+C: (0.5000W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,1,1,0,0,0,1,0",001100010
+B03_027,B03,blind,3,Z1+Z6+Z5,blind_route_3_static_waypoint,A/B/C,"A: (0.1667W, 0.1667D), 90°
+B: (0.8333W, 0.5000D), 0°
+C: (0.5000W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,1,1,0,0,0",100011000
+B03_028,B03,blind,3,Z2+Z9+Z8,blind_route_3_static_waypoint,A/B/C,"A: (0.5000W, 0.1667D), 90°
+B: (0.8333W, 0.8333D), 270°
+C: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,0,1,1",010000011
+B03_029,B03,blind,3,Z3+Z8+Z7,blind_route_3_static_waypoint,A/B/C,"A: (0.8333W, 0.1667D), 0°
+B: (0.5000W, 0.8333D), 180°
+C: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,1,0,0,0,1,1,0",001000110
+B03_030,B03,blind,3,Z6+Z5+Z4,blind_route_3_static_waypoint,A/B/C,"A: (0.8333W, 0.5000D), 0°
+B: (0.5000W, 0.5000D), 0°
+C: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,1,1,0,0,0",000111000
+B03_031,B03,blind,3,Z7+Z4+Z3,blind_route_4_static_waypoint,A/B/C,"A: (0.1667W, 0.8333D), 180°
+B: (0.1667W, 0.5000D), 180°
+C: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,1,1,0,0,1,0,0",001100100
+B03_032,B03,blind,3,Z4+Z1+Z6,blind_route_4_static_waypoint,A/B/C,"A: (0.1667W, 0.5000D), 90°
+B: (0.1667W, 0.1667D), 90°
+C: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"1,0,0,1,0,1,0,0,0",100101000
+B03_033,B03,blind,3,Z5+Z2+Z9,blind_route_4_static_waypoint,A/B/C,"A: (0.5000W, 0.5000D), 270°
+B: (0.5000W, 0.1667D), 90°
+C: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,1,0,0,0,1",010010001
+B03_034,B03,blind,3,Z4+Z3+Z8,blind_route_4_static_waypoint,A/B/C,"A: (0.1667W, 0.5000D), 180°
+B: (0.8333W, 0.1667D), 0°
+C: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,1,1,0,0,0,1,0",001100010
+B03_035,B03,blind,3,Z1+Z6+Z7,blind_route_4_static_waypoint,A/B/C,"A: (0.1667W, 0.1667D), 90°
+B: (0.8333W, 0.5000D), 0°
+C: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,1,1,0,0",100001100
+B03_036,B03,blind,3,Z2+Z9+Z4,blind_route_4_static_waypoint,A/B/C,"A: (0.5000W, 0.1667D), 90°
+B: (0.8333W, 0.8333D), 270°
+C: (0.1667W, 0.5000D), 90°",3,8,PENDING,NOT_STARTED,,,"0,1,0,1,0,0,0,0,1",010100001
+B03_037,B03,blind,3,Z3+Z8+Z5,blind_route_4_static_waypoint,A/B/C,"A: (0.8333W, 0.1667D), 0°
+B: (0.5000W, 0.8333D), 270°
+C: (0.5000W, 0.5000D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,1,0,1,0,0,1,0",001010010
+B03_038,B03,blind,3,Z6+Z7+Z4,blind_route_4_static_waypoint,A/B/C,"A: (0.8333W, 0.5000D), 0°
+B: (0.1667W, 0.8333D), 180°
+C: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,0,1,1,0,0",000101100
+B03_039,B03,blind,3,Z9+Z4+Z1,blind_route_4_static_waypoint,A/B/C,"A: (0.8333W, 0.8333D), 270°
+B: (0.1667W, 0.5000D), 90°
+C: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,0,1,0,0,0,0,1",100100001
+B03_040,B03,blind,3,Z8+Z5+Z2,blind_route_4_static_waypoint,A/B/C,"A: (0.5000W, 0.8333D), 270°
+B: (0.5000W, 0.5000D), 270°
+C: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,1,0,0,1,0",010010010

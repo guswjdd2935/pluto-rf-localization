@@ -1,0 +1,7 @@
+* text=auto
+*.bat text eol=crlf
+*.py text eol=lf
+*.ipynb text eol=lf
+*.npz -text
+/demo/data/**/clips/*.npz filter=lfs diff=lfs merge=lfs -text
+/demo/model/*.pt filter=lfs diff=lfs merge=lfs -text

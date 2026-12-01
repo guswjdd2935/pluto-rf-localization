@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "rf": {
+    "uri": "ip:192.168.2.1",
+    "center_frequency": 2425000000,
+    "tx_gain": 0.0,
+    "rx_gain": 25.0,
+    "sample_rate": 30720000,
+    "rf_bandwidth": 20000000,
+    "samples": 65536,
+    "tx_peak": 4096.0,
+    "monitor_hz": 10.0,
+    "memory_mib": 1024,
+    "timeout_ms": 3000,
+    "full_scale_override": null
+  },
+  "site": {
+    "width_m": 2.5,
+    "depth_m": 2.5,
+    "tx_xyz_m": null,
+    "rx_xyz_m": null,
+    "tx_cable_description": "",
+    "rx_cable_description": "",
+    "antenna_description": "",
+    "antenna_polarization": "vertical",
+    "min_person_spacing_m": 0.45,
+    "zone_capacity": {
+      "Z1": 3,
+      "Z2": 3,
+      "Z3": 3,
+      "Z4": 3,
+      "Z5": 3,
+      "Z6": 3,
+      "Z7": 3,
+      "Z8": 3,
+      "Z9": 3
+    },
+    "participant_codes": {
+      "A": "A",
+      "B": "B",
+      "C": "C"
+    },
+    "environment_notes": "",
+    "coordinate_convention": "origin=front-right; +x=left; +y=back; +z=up",
+    "heading_convention": "0=back(+y), 90=left(+x), 180=front(-y), 270=right(-x)"
+  },
+  "workflow": {
+    "leave_or_move_s": 5.0,
+    "idle_timeout_s": 600.0,
+    "auto_approved_rows": false,
+    "warn_valid_fraction_below": 0.9,
+    "warn_host_gap_above_ms": 50.0
+  }
+}

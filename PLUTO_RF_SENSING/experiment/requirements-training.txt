@@ -1,0 +1,9 @@
+-r requirements.txt
+matplotlib
+scikit-learn
+joblib
+requests
+torch
+tensorboard
+ipython
+jupyterlab

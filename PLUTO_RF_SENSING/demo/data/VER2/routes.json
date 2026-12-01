@@ -1,0 +1,1191 @@
+[
+  {
+    "id": "DEMO_1",
+    "name": "DEMO_1",
+    "fixed_default": false,
+    "steps": [
+      {
+        "clip": "DEMO_1_001",
+        "source_scene": "B00_001",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_001/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_1_002",
+        "source_scene": "B00_002",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_002/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_1_003",
+        "source_scene": "B00_003",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_003/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_1_004",
+        "source_scene": "B01_005",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_004/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_1_005",
+        "source_scene": "B01_006",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_005/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_1_006",
+        "source_scene": "B02_005",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_006/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 8,
+            "x_m": 1.25,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          },
+          {
+            "role": "P2",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_1_007",
+        "source_scene": "B02_006",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_007/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 7,
+            "x_m": 0.41674999999999995,
+            "y_m": 2.08325,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P2",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_1_008",
+        "source_scene": "B02_007",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_008/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 4,
+            "x_m": 0.41674999999999995,
+            "y_m": 1.25,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P2",
+            "zone": 9,
+            "x_m": 2.08325,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_1_009",
+        "source_scene": "B03_015",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_009/attempt_0001",
+        "count": 3,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 4,
+            "x_m": 0.41674999999999995,
+            "y_m": 1.25,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P2",
+            "zone": 9,
+            "x_m": 2.08325,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          },
+          {
+            "role": "P3",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_1_010",
+        "source_scene": "B03_016",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_010/attempt_0001",
+        "count": 3,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 1,
+            "x_m": 0.41674999999999995,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          },
+          {
+            "role": "P2",
+            "zone": 8,
+            "x_m": 1.25,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          },
+          {
+            "role": "P3",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 270.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_1_011",
+        "source_scene": "B03_017",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_011/attempt_0001",
+        "count": 3,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 2,
+            "x_m": 1.25,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          },
+          {
+            "role": "P2",
+            "zone": 7,
+            "x_m": 0.41674999999999995,
+            "y_m": 2.08325,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P3",
+            "zone": 5,
+            "x_m": 1.25,
+            "y_m": 1.25,
+            "heading_deg": 90.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_1_012",
+        "source_scene": "B03_018",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_012/attempt_0001",
+        "count": 3,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          },
+          {
+            "role": "P2",
+            "zone": 4,
+            "x_m": 0.41674999999999995,
+            "y_m": 1.25,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P3",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_1_013",
+        "source_scene": "B02_001",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_013/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P2",
+            "zone": 1,
+            "x_m": 0.41674999999999995,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          },
+          {
+            "role": "P3",
+            "zone": 2,
+            "x_m": 1.25,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_1_014",
+        "source_scene": "B02_002",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_014/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P2",
+            "zone": 2,
+            "x_m": 1.25,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          },
+          {
+            "role": "P3",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_1_015",
+        "source_scene": "B01_028",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_015/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P2",
+            "zone": 2,
+            "x_m": 1.25,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_1_016",
+        "source_scene": "B01_029",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_016/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P2",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_1_017",
+        "source_scene": "B00_017",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_017/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_1_018",
+        "source_scene": "B00_018",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_018/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_1_019",
+        "source_scene": "B00_019",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_019/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_1_020",
+        "source_scene": "B00_020",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_1/DEMO_1_020/attempt_0001",
+        "count": 0,
+        "positions": []
+      }
+    ]
+  },
+  {
+    "id": "DEMO_2",
+    "name": "DEMO_2",
+    "fixed_default": false,
+    "steps": [
+      {
+        "clip": "DEMO_2_001",
+        "source_scene": "B00_004",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_001/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_2_002",
+        "source_scene": "B00_005",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_002/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_2_003",
+        "source_scene": "B00_006",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_003/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_2_004",
+        "source_scene": "B01_011",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_004/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_2_005",
+        "source_scene": "B01_012",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_005/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 270.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_2_006",
+        "source_scene": "B02_011",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_006/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          },
+          {
+            "role": "P2",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_2_007",
+        "source_scene": "B02_012",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_007/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 9,
+            "x_m": 2.08325,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          },
+          {
+            "role": "P2",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 270.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_2_008",
+        "source_scene": "B02_013",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_008/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 8,
+            "x_m": 1.25,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          },
+          {
+            "role": "P2",
+            "zone": 5,
+            "x_m": 1.25,
+            "y_m": 1.25,
+            "heading_deg": 90.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_2_009",
+        "source_scene": "B02_014",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_009/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 7,
+            "x_m": 0.41674999999999995,
+            "y_m": 2.08325,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P2",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_2_010",
+        "source_scene": "B02_015",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_010/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 4,
+            "x_m": 0.41674999999999995,
+            "y_m": 1.25,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P2",
+            "zone": 9,
+            "x_m": 2.08325,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_2_011",
+        "source_scene": "B02_016",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_011/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 1,
+            "x_m": 0.41674999999999995,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          },
+          {
+            "role": "P2",
+            "zone": 8,
+            "x_m": 1.25,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_2_012",
+        "source_scene": "B02_017",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_012/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 2,
+            "x_m": 1.25,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          },
+          {
+            "role": "P2",
+            "zone": 7,
+            "x_m": 0.41674999999999995,
+            "y_m": 2.08325,
+            "heading_deg": 180.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_2_013",
+        "source_scene": "B02_018",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_013/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          },
+          {
+            "role": "P2",
+            "zone": 4,
+            "x_m": 0.41674999999999995,
+            "y_m": 1.25,
+            "heading_deg": 180.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_2_014",
+        "source_scene": "B01_035",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_014/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P2",
+            "zone": 1,
+            "x_m": 0.41674999999999995,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_2_015",
+        "source_scene": "B01_036",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_015/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P2",
+            "zone": 2,
+            "x_m": 1.25,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_2_016",
+        "source_scene": "B01_037",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_016/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P2",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_2_017",
+        "source_scene": "B00_024",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_017/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_2_018",
+        "source_scene": "B00_025",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_018/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_2_019",
+        "source_scene": "B00_026",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_019/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_2_020",
+        "source_scene": "B00_027",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_2/DEMO_2_020/attempt_0001",
+        "count": 0,
+        "positions": []
+      }
+    ]
+  },
+  {
+    "id": "DEMO_5",
+    "name": "DEMO_5",
+    "fixed_default": false,
+    "steps": [
+      {
+        "clip": "DEMO_5_001",
+        "source_scene": "B00_021",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_001/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_5_002",
+        "source_scene": "B00_022",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_002/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_5_003",
+        "source_scene": "B00_023",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_003/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_5_004",
+        "source_scene": "B01_029",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_004/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_5_005",
+        "source_scene": "B01_030",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_005/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_5_006",
+        "source_scene": "B02_037",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_006/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 8,
+            "x_m": 1.25,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          },
+          {
+            "role": "P2",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_5_007",
+        "source_scene": "B02_038",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_007/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 7,
+            "x_m": 0.41674999999999995,
+            "y_m": 2.08325,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P2",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_5_008",
+        "source_scene": "B02_039",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_008/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 4,
+            "x_m": 0.41674999999999995,
+            "y_m": 1.25,
+            "heading_deg": 90.0
+          },
+          {
+            "role": "P2",
+            "zone": 9,
+            "x_m": 2.08325,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_5_009",
+        "source_scene": "B03_034",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_009/attempt_0001",
+        "count": 3,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 4,
+            "x_m": 0.41674999999999995,
+            "y_m": 1.25,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P2",
+            "zone": 8,
+            "x_m": 1.25,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          },
+          {
+            "role": "P3",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_5_010",
+        "source_scene": "B03_035",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_010/attempt_0001",
+        "count": 3,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 1,
+            "x_m": 0.41674999999999995,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          },
+          {
+            "role": "P2",
+            "zone": 7,
+            "x_m": 0.41674999999999995,
+            "y_m": 2.08325,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P3",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_5_011",
+        "source_scene": "B03_036",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_011/attempt_0001",
+        "count": 3,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 2,
+            "x_m": 1.25,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          },
+          {
+            "role": "P2",
+            "zone": 4,
+            "x_m": 0.41674999999999995,
+            "y_m": 1.25,
+            "heading_deg": 90.0
+          },
+          {
+            "role": "P3",
+            "zone": 9,
+            "x_m": 2.08325,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_5_012",
+        "source_scene": "B03_037",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_012/attempt_0001",
+        "count": 3,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          },
+          {
+            "role": "P2",
+            "zone": 5,
+            "x_m": 1.25,
+            "y_m": 1.25,
+            "heading_deg": 270.0
+          },
+          {
+            "role": "P3",
+            "zone": 8,
+            "x_m": 1.25,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_5_013",
+        "source_scene": "B02_033",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_013/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P2",
+            "zone": 2,
+            "x_m": 1.25,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          },
+          {
+            "role": "P3",
+            "zone": 5,
+            "x_m": 1.25,
+            "y_m": 1.25,
+            "heading_deg": 270.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_5_014",
+        "source_scene": "B02_034",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_014/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P2",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          },
+          {
+            "role": "P3",
+            "zone": 4,
+            "x_m": 0.41674999999999995,
+            "y_m": 1.25,
+            "heading_deg": 180.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_5_015",
+        "source_scene": "B01_004",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_015/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P3",
+            "zone": 2,
+            "x_m": 1.25,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_5_016",
+        "source_scene": "B01_005",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_016/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P3",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_5_017",
+        "source_scene": "B00_007",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_017/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_5_018",
+        "source_scene": "B00_008",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_018/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_5_019",
+        "source_scene": "B00_009",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_019/attempt_0001",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "DEMO_5_020",
+        "source_scene": "B00_010",
+        "source": "DEMO_REAL_PLUTO/blind/DEMO_5/DEMO_5_020/attempt_0001",
+        "count": 0,
+        "positions": []
+      }
+    ]
+  },
+  {
+    "id": "DEMO_7",
+    "name": "퇴장",
+    "fixed_default": true,
+    "steps": [
+      {
+        "clip": "DEMO_7_001",
+        "source_scene": "B03_040",
+        "source": "DEMO_ENTRY_EXIT_REAL_PLUTO/blind/DEMO_7/DEMO_7_001/attempt_0001",
+        "count": 3,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 8,
+            "x_m": 1.25,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          },
+          {
+            "role": "P2",
+            "zone": 5,
+            "x_m": 1.25,
+            "y_m": 1.25,
+            "heading_deg": 270.0
+          },
+          {
+            "role": "P3",
+            "zone": 2,
+            "x_m": 1.25,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_7_002",
+        "source_scene": "B03_026",
+        "source": "DEMO_ENTRY_EXIT_REAL_PLUTO/blind/DEMO_7/DEMO_7_002/attempt_0001",
+        "count": 3,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 8,
+            "x_m": 1.25,
+            "y_m": 2.08325,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P2",
+            "zone": 4,
+            "x_m": 0.41674999999999995,
+            "y_m": 1.25,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P3",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_7_003",
+        "source_scene": "B02_040",
+        "source": "DEMO_ENTRY_EXIT_REAL_PLUTO/blind/DEMO_7/DEMO_7_003/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 8,
+            "x_m": 1.25,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          },
+          {
+            "role": "P2",
+            "zone": 5,
+            "x_m": 1.25,
+            "y_m": 1.25,
+            "heading_deg": 270.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_7_004",
+        "source_scene": "B02_012",
+        "source": "DEMO_ENTRY_EXIT_REAL_PLUTO/blind/DEMO_7/DEMO_7_004/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 9,
+            "x_m": 2.08325,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          },
+          {
+            "role": "P2",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 270.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_7_005",
+        "source_scene": "B02_011",
+        "source": "DEMO_ENTRY_EXIT_REAL_PLUTO/blind/DEMO_7/DEMO_7_005/attempt_0001",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          },
+          {
+            "role": "P2",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_7_006",
+        "source_scene": "B01_030",
+        "source": "DEMO_ENTRY_EXIT_REAL_PLUTO/blind/DEMO_7/DEMO_7_006/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_7_007",
+        "source_scene": "B01_038",
+        "source": "DEMO_ENTRY_EXIT_REAL_PLUTO/blind/DEMO_7/DEMO_7_007/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_7_008",
+        "source_scene": "B01_011",
+        "source": "DEMO_ENTRY_EXIT_REAL_PLUTO/blind/DEMO_7/DEMO_7_008/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_7_009",
+        "source_scene": "B01_029",
+        "source": "DEMO_ENTRY_EXIT_REAL_PLUTO/blind/DEMO_7/DEMO_7_009/attempt_0001",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "DEMO_7_010",
+        "source_scene": "B00_002",
+        "source": "DEMO_ENTRY_EXIT_REAL_PLUTO/blind/DEMO_7/DEMO_7_010/attempt_0001",
+        "count": 0,
+        "positions": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,71 @@
+﻿장면 ID,블록,분할,인원수,구역 조합,유형,참여자,"계획 좌표 (x/W,y/D)·방향",안정화 초,기록 초,배치 안전 승인,수집 상태,실제 버스트 N,제외/재측정 사유,구역별 인원수 Z1~Z9,점유 비트 Z1~Z9
+B00_001,B00,blind,0,빈방,blind_route_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_002,B00,blind,0,빈방,blind_route_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_003,B00,blind,0,빈방,blind_route_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_004,B00,blind,0,빈방,blind_route_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_005,B00,blind,0,빈방,blind_route_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_006,B00,blind,0,빈방,blind_route_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_007,B00,blind,0,빈방,blind_route_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_008,B00,blind,0,빈방,blind_route_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_009,B00,blind,0,빈방,blind_route_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B00_010,B00,blind,0,빈방,blind_route_static_waypoint,,,3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,0",000000000
+B01_001,B01,blind,1,Z1,blind_route_static_waypoint,A,"A: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,0,0,0,0",100000000
+B01_002,B01,blind,1,Z2,blind_route_static_waypoint,A,"A: (0.5000W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,0,0,0",010000000
+B01_003,B01,blind,1,Z5,blind_route_static_waypoint,A,"A: (0.5000W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,1,0,0,0,0",000010000
+B01_004,B01,blind,1,Z2,blind_route_static_waypoint,A,"A: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,0,0,0",010000000
+B01_005,B01,blind,1,Z3,blind_route_static_waypoint,A,"A: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,1,0,0,0,0,0,0",001000000
+B01_006,B01,blind,1,Z6,blind_route_static_waypoint,A,"A: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,1,0,0,0",000001000
+B01_007,B01,blind,1,Z9,blind_route_static_waypoint,A,"A: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,0,1",000000001
+B01_008,B01,blind,1,Z8,blind_route_static_waypoint,A,"A: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,0,1,0",000000010
+B01_009,B01,blind,1,Z7,blind_route_static_waypoint,A,"A: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,0,1,0,0",000000100
+B01_010,B01,blind,1,Z4,blind_route_static_waypoint,A,"A: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,0,0,0,0,0",000100000
+B02_001,B02,blind,2,Z1+Z2,blind_route_static_waypoint,A/B,"A: (0.1667W, 0.1667D), 90°
+B: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,1,0,0,0,0,0,0,0",110000000
+B02_002,B02,blind,2,Z2+Z3,blind_route_static_waypoint,A/B,"A: (0.5000W, 0.1667D), 0°
+B: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,1,1,0,0,0,0,0,0",011000000
+B02_003,B02,blind,2,Z5+Z6,blind_route_static_waypoint,A/B,"A: (0.5000W, 0.5000D), 180°
+B: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,1,1,0,0,0",000011000
+B02_004,B02,blind,2,Z2+Z9,blind_route_static_waypoint,A/B,"A: (0.5000W, 0.1667D), 90°
+B: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,0,0,1",010000001
+B02_005,B02,blind,2,Z3+Z8,blind_route_static_waypoint,A/B,"A: (0.8333W, 0.1667D), 0°
+B: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,0,1,0,0,0,0,1,0",001000010
+B02_006,B02,blind,2,Z6+Z7,blind_route_static_waypoint,A/B,"A: (0.8333W, 0.5000D), 0°
+B: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,0,1,1,0,0",000001100
+B02_007,B02,blind,2,Z9+Z4,blind_route_static_waypoint,A/B,"A: (0.8333W, 0.8333D), 270°
+B: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,0,0,0,0,1",000100001
+B02_008,B02,blind,2,Z8+Z1,blind_route_static_waypoint,A/B,"A: (0.5000W, 0.8333D), 270°
+B: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,0,0,0,0,0,1,0",100000010
+B02_009,B02,blind,2,Z7+Z2,blind_route_static_waypoint,A/B,"A: (0.1667W, 0.8333D), 180°
+B: (0.5000W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,0,1,0,0",010000100
+B02_010,B02,blind,2,Z4+Z5,blind_route_static_waypoint,A/B,"A: (0.1667W, 0.5000D), 180°
+B: (0.5000W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,1,0,0,0,0",000110000
+B03_001,B03,blind,3,Z1+Z2+Z9,blind_route_static_waypoint,A/B/C,"A: (0.1667W, 0.1667D), 90°
+B: (0.5000W, 0.1667D), 90°
+C: (0.8333W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"1,1,0,0,0,0,0,0,1",110000001
+B03_002,B03,blind,3,Z2+Z3+Z8,blind_route_static_waypoint,A/B/C,"A: (0.5000W, 0.1667D), 0°
+B: (0.8333W, 0.1667D), 0°
+C: (0.5000W, 0.8333D), 270°",3,8,PENDING,NOT_STARTED,,,"0,1,1,0,0,0,0,1,0",011000010
+B03_003,B03,blind,3,Z5+Z6+Z7,blind_route_static_waypoint,A/B/C,"A: (0.5000W, 0.5000D), 180°
+B: (0.8333W, 0.5000D), 0°
+C: (0.1667W, 0.8333D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,0,1,1,1,0,0",000011100
+B03_004,B03,blind,3,Z2+Z9+Z4,blind_route_static_waypoint,A/B/C,"A: (0.5000W, 0.1667D), 90°
+B: (0.8333W, 0.8333D), 270°
+C: (0.1667W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,1,0,1,0,0,0,0,1",010100001
+B03_005,B03,blind,3,Z3+Z8+Z1,blind_route_static_waypoint,A/B/C,"A: (0.8333W, 0.1667D), 0°
+B: (0.5000W, 0.8333D), 270°
+C: (0.1667W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,0,1,0,0,0,0,1,0",101000010
+B03_006,B03,blind,3,Z6+Z7+Z2,blind_route_static_waypoint,A/B/C,"A: (0.8333W, 0.5000D), 0°
+B: (0.1667W, 0.8333D), 180°
+C: (0.5000W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,1,0,0,0,1,1,0,0",010001100
+B03_007,B03,blind,3,Z9+Z4+Z5,blind_route_static_waypoint,A/B/C,"A: (0.8333W, 0.8333D), 270°
+B: (0.1667W, 0.5000D), 180°
+C: (0.5000W, 0.5000D), 180°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,1,0,0,0,1",000110001
+B03_008,B03,blind,3,Z8+Z1+Z2,blind_route_static_waypoint,A/B/C,"A: (0.5000W, 0.8333D), 270°
+B: (0.1667W, 0.1667D), 90°
+C: (0.5000W, 0.1667D), 90°",3,8,PENDING,NOT_STARTED,,,"1,1,0,0,0,0,0,1,0",110000010
+B03_009,B03,blind,3,Z7+Z2+Z3,blind_route_static_waypoint,A/B/C,"A: (0.1667W, 0.8333D), 180°
+B: (0.5000W, 0.1667D), 0°
+C: (0.8333W, 0.1667D), 0°",3,8,PENDING,NOT_STARTED,,,"0,1,1,0,0,0,1,0,0",011000100
+B03_010,B03,blind,3,Z4+Z5+Z6,blind_route_static_waypoint,A/B/C,"A: (0.1667W, 0.5000D), 180°
+B: (0.5000W, 0.5000D), 180°
+C: (0.8333W, 0.5000D), 0°",3,8,PENDING,NOT_STARTED,,,"0,0,0,1,1,1,0,0,0",000111000

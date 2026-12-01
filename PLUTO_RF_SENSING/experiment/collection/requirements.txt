@@ -1,0 +1,7 @@
+# Reference Python package versions from the user's existing khj environment.
+# Prefer the working environment; do NOT upgrade/reinstall automatically.
+# Native libiio (0.x) and Tkinter are separate system prerequisites.
+numpy==1.26.4
+matplotlib==3.10.8
+pyadi-iio==0.0.21
+pylibiio==0.25

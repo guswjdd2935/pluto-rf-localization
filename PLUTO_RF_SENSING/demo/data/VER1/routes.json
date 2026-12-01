@@ -1,0 +1,193 @@
+[
+  {
+    "id": "DEMO_6",
+    "name": "입장",
+    "fixed_default": true,
+    "steps": [
+      {
+        "clip": "B00_001",
+        "source_scene": "B00_001",
+        "source": "clips/B00_001_3s_to_5s.npy",
+        "count": 0,
+        "positions": []
+      },
+      {
+        "clip": "B01_005",
+        "source_scene": "B01_005",
+        "source": "clips/B01_005_3s_to_5s.npy",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "B01_006",
+        "source_scene": "B01_006",
+        "source": "clips/B01_006_3s_to_5s.npy",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "B01_014",
+        "source_scene": "B01_014",
+        "source": "fixed_location/clips/B01_014_3s_to_5s.npy",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 6,
+            "x_m": 2.08325,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "B01_003",
+        "source_scene": "B01_003",
+        "source": "fixed_location/clips/B01_003_3s_to_5s.npy",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 5,
+            "x_m": 1.25,
+            "y_m": 1.25,
+            "heading_deg": 180.0
+          }
+        ]
+      },
+      {
+        "clip": "B01_026",
+        "source_scene": "B01_026",
+        "source": "clips/B01_026_3s_to_5s.npy",
+        "count": 1,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 4,
+            "x_m": 0.41674999999999995,
+            "y_m": 1.25,
+            "heading_deg": 180.0
+          }
+        ]
+      },
+      {
+        "clip": "B02_034",
+        "source_scene": "B02_034",
+        "source": "clips/B02_034_3s_to_5s.npy",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 4,
+            "x_m": 0.41674999999999995,
+            "y_m": 1.25,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P2",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "B02_023",
+        "source_scene": "B02_023",
+        "source": "fixed_location/clips/B02_023_3s_to_5s.npy",
+        "count": 2,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 4,
+            "x_m": 0.41674999999999995,
+            "y_m": 1.25,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P2",
+            "zone": 5,
+            "x_m": 1.25,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "B03_023",
+        "source_scene": "B03_023",
+        "source": "clips/B03_023_3s_to_5s.npy",
+        "count": 3,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 4,
+            "x_m": 0.41674999999999995,
+            "y_m": 1.25,
+            "heading_deg": 180.0
+          },
+          {
+            "role": "P2",
+            "zone": 5,
+            "x_m": 1.25,
+            "y_m": 1.25,
+            "heading_deg": 0.0
+          },
+          {
+            "role": "P3",
+            "zone": 3,
+            "x_m": 2.08325,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 0.0
+          }
+        ]
+      },
+      {
+        "clip": "B03_020",
+        "source_scene": "B03_020",
+        "source": "fixed_location/clips/B03_020_3s_to_5s.npy",
+        "count": 3,
+        "positions": [
+          {
+            "role": "P1",
+            "zone": 8,
+            "x_m": 1.25,
+            "y_m": 2.08325,
+            "heading_deg": 270.0
+          },
+          {
+            "role": "P2",
+            "zone": 5,
+            "x_m": 1.25,
+            "y_m": 1.25,
+            "heading_deg": 90.0
+          },
+          {
+            "role": "P3",
+            "zone": 2,
+            "x_m": 1.25,
+            "y_m": 0.41674999999999995,
+            "heading_deg": 90.0
+          }
+        ]
+      }
+    ]
+  }
+]
