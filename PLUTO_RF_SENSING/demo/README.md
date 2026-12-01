@@ -40,7 +40,7 @@ py -3 -m venv .venv
 | `model/` | Tiny CNN과 U-Net2D의 모델 정의 및 가중치 |
 | `assets/` | 관객 화면에 사용하는 지도·아이콘과 화면 예시 |
 | `evaluation/` | 조작 창에서 열 수 있는 기존 구간별 평가표와 포인트별 측정 기록 |
-| [recordings/](recordings/) | DEMO_2·3·5·6·7의 관객 화면 녹화본 5편 (AVI) |
+| [recordings/](recordings/) | 데모별 관객 화면 녹화본 (AVI). 파일명에 데모 번호와 재생 포인트 구간을 표시했습니다. |
 | `tests/` | 재생 목록과 위치 디코더 검증 코드 |
 
 **TOP 10 평가표**에는 측정 당시의 원본 구간이 표시됩니다. 7번의 최종 재생은 9~19번이고 기존 평가는 4~13번입니다. 8번의 최종 재생은 12~20번이고 기존 평가는 10~19번입니다. [기존 평가표](evaluation/demo_top10.csv) · [포인트별 기록](evaluation/demo_top10_points.csv)
