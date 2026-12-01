@@ -48,9 +48,6 @@ class StreamReplayTests(unittest.TestCase):
                     clips.add(step["clip"])
                     self.assertEqual(heat.shape, (40, 256))
                     self.assertEqual(len(arrival), 40)
-                    if spec in specs[6:8]:
-                        total += 1
-                        continue  # The saved evaluation covers the previous playback interval.
                     result = infer_window(spec["model"], decoder, csi, image)
                     count = step["count"]
                     observations.append((result["auto"], result["probabilities"], count, spec["method"]))
