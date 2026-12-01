@@ -34,14 +34,7 @@ def load_model():
 
 
 @lru_cache(maxsize=1)
-def load_lwm():
-    from model.lwm import LWM
-    return LWM()
-
-
-@lru_cache(maxsize=1)
 def load_unet():
-    sys.path.insert(0, str(ROOT.parent / "experiment/final_models"))
     from model.unet_replay import UNetReplay
     return UNetReplay()
 
@@ -49,8 +42,6 @@ def load_unet():
 def infer_window(model_name, tiny, csi, native=None):
     if model_name == "U-Net2D":
         return load_unet().predict(native)
-    if model_name == "lwm":
-        return load_lwm().predict(csi)
     if model_name == "Tiny CNN":
         return tiny.predict(csi)
     raise ValueError(f"지원하지 않는 시연 모델 · {model_name}")
@@ -137,7 +128,7 @@ class Demo:
         tk.Label(header, text="재생 목록", bg="#f1f5f5", fg="#294653",
                  font=("Malgun Gothic", 11)).pack(side="left")
         ttk.Button(header, text="TOP 10 평가표",
-                   command=lambda: show_scores(self.panel, ROOT.parent / "experiment/final_models/demo_top10.csv", self.top10)).pack(side="right")
+                   command=lambda: show_scores(self.panel, ROOT / "evaluation/demo_top10.csv", self.top10)).pack(side="right")
         self.versions = ttk.Combobox(body,state="readonly",values=(TOP10, *VERSIONS),textvariable=self.version)
         self.versions.pack(fill="x",ipady=3)
         self.versions.bind("<<ComboboxSelected>>",lambda _: self.set_version())

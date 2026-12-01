@@ -19,7 +19,7 @@ class StreamReplayTests(unittest.TestCase):
         manual = specs[6:9]
         self.assertEqual([(s["version"], s["route"], s["first"], s["last"]) for s in manual],
                          [("VER2", "DEMO_2", 9, 19), ("VER2", "DEMO_5", 12, 20), ("VER2", "DEMO_3", 12, 20)])
-        with (ROOT.parent / "experiment/final_models/demo_top10_points.csv").open(encoding="utf-8") as file:
+        with (ROOT / "evaluation/demo_top10_points.csv").open(encoding="utf-8") as file:
             expected = {(r["version"], r["clip"]): r for r in csv.DictReader(file)}
         decoder = load_model()
         total = 0

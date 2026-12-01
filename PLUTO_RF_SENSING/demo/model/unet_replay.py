@@ -6,9 +6,9 @@ import torch
 
 class UNetReplay:
     def __init__(self):
-        from unet2d import UNet2D
+        from .unet2d import UNet2D
 
-        weights = Path(__file__).resolve().parents[2] / "experiment/final_models/weights/unet2d.pt"
+        weights = Path(__file__).with_name("unet2d.pt")
         bundle = torch.load(weights, map_location="cpu", weights_only=False)
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.coordinates = tuple(map(tuple, bundle["centers"]))
