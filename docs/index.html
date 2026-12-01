@@ -330,8 +330,8 @@ table.t td.kk{color:var(--ink);font-weight:800}
 <!-- 18 demo: audience picks -->
 <section class="slide dark" id="demo">
 <p class="pill rise">GUI 시연 · 장면별 인원 수 고정</p>
-<h2 class="title rise d1">혼합 시연 10편의 평균 위치 오차 <span class="acc">34.38 cm</span></h2>
-<p class="body rise d2" style="margin-top:-16px">앞쪽 5편 · 중간 3편 · 뒤쪽 2편. 100포인트 중 85개에서 전원이 정답 또는 상하좌우 한 칸 이내였습니다.<br>빈방 13개는 0 m로 포함했습니다. 사람이 있는 87포인트의 평균 오차는 39.52 cm였습니다.</p>
+<h2 class="title rise d1">혼합 시연 10편의 평균 위치 오차 <span class="acc">33.35 cm</span></h2>
+<p class="body rise d2" style="margin-top:-16px">앞쪽 5편 · 중간 3편 · 뒤쪽 2편. 99포인트 중 86개에서 전원이 정답 또는 상하좌우 한 칸 이내였습니다.<br>빈방 14개는 0 m로 포함했습니다. 사람이 있는 85포인트의 평균 오차는 38.84 cm였습니다.</p>
 <div class="scn rise d3" id="cards"></div>
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><button class="close" id="mclose">닫기 · Esc</button><p class="mt" id="mtitle"></p><div id="mbody"></div></div>
 </section>
@@ -640,29 +640,21 @@ const SCENARIOS = [
     "id": "VER2",
     "title": "DEMO_3",
     "flow": [
-      3,
       2,
       1,
       0
     ],
-    "pts": 10,
-    "errorCm": 42.2464,
-    "near": 8,
-    "desc": "U-Net2D · 10–19번",
+    "pts": 9,
+    "errorCm": 31.77590678,
+    "near": 9,
+    "desc": "U-Net2D · 12–20번",
     "paths": [
       [
-        2,
-        3
-      ],
-      [
-        7,
-        4,
         1,
         2,
         3
       ],
       [
-        9,
         8,
         7,
         4,

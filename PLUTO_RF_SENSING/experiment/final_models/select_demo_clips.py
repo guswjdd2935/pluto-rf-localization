@@ -112,7 +112,7 @@ def replay(decoder, steps, signals, gate, method):
         exact.append(set(frame["zones"]) == {p["zone"] for p in step["positions"]})
     occupied = [e for e, s in zip(errors, steps) if s["count"] > 0]
     return dict(error_m=float(np.mean(errors)), occupied_error_m=float(np.mean(occupied)) if occupied else np.nan,
-                empty=LENGTH-len(occupied), exact=sum(exact), near=sum(near))
+                empty=len(steps)-len(occupied), exact=sum(exact), near=sum(near))
 
 
 def run(args):

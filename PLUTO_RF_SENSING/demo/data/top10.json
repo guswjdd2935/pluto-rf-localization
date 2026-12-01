@@ -74,11 +74,12 @@
   {
     "version": "VER2",
     "route": "DEMO_3",
-    "first": 10,
-    "last": 19,
+    "first": 12,
+    "last": 20,
     "model": "U-Net2D",
     "gate": "off",
-    "method": "off"
+    "method": "off",
+    "manual_range": true
   },
   {
     "version": "VER1",

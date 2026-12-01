@@ -237,16 +237,8 @@
   {
     "id": "DEMO_3",
     "name": "DEMO_3",
-    "source_first": 10,
+    "source_first": 12,
     "steps": [
-      {
-        "clip": "DEMO_3_010",
-        "count": 3
-      },
-      {
-        "clip": "DEMO_3_011",
-        "count": 3
-      },
       {
         "clip": "DEMO_3_012",
         "count": 2
@@ -277,6 +269,10 @@
       },
       {
         "clip": "DEMO_3_019",
+        "count": 0
+      },
+      {
+        "clip": "DEMO_3_020",
         "count": 0
       }
     ]

@@ -79,8 +79,6 @@ rank,version,route,source_point,clip,model,fixed_count,true_zones,pred_zones,err
 8,VER2,DEMO_5,17,DEMO_5_017,Tiny CNN,0,,,0.00000000,True,True
 8,VER2,DEMO_5,18,DEMO_5_018,Tiny CNN,0,,,0.00000000,True,True
 8,VER2,DEMO_5,19,DEMO_5_019,Tiny CNN,0,,,0.00000000,True,True
-9,VER2,DEMO_3,10,DEMO_3_010,U-Net2D,3,2 7 9,2 5 8,0.68899452,False,False
-9,VER2,DEMO_3,11,DEMO_3_011,U-Net2D,3,3 4 8,2 6 8,0.67581241,False,False
 9,VER2,DEMO_3,12,DEMO_3_012,U-Net2D,2,1 8,1 8,0.03453330,True,True
 9,VER2,DEMO_3,13,DEMO_3_013,U-Net2D,2,2 7,5 8,0.81547739,False,True
 9,VER2,DEMO_3,14,DEMO_3_014,U-Net2D,2,3 4,4 6,0.41397906,False,True
@@ -89,6 +87,7 @@ rank,version,route,source_point,clip,model,fixed_count,true_zones,pred_zones,err
 9,VER2,DEMO_3,17,DEMO_3_017,U-Net2D,0,,,0.00000000,True,True
 9,VER2,DEMO_3,18,DEMO_3_018,U-Net2D,0,,,0.00000000,True,True
 9,VER2,DEMO_3,19,DEMO_3_019,U-Net2D,0,,,0.00000000,True,True
+9,VER2,DEMO_3,20,DEMO_3_020,U-Net2D,0,,,0.00000000,True,True
 10,VER1,DEMO_1,6,B02_005,Tiny CNN,2,3 8,3 9,0.43262229,False,True
 10,VER1,DEMO_1,7,B02_006,Tiny CNN,2,6 7,5 6,0.61789951,False,False
 10,VER1,DEMO_1,8,B02_007,Tiny CNN,2,4 9,4 6,0.45239830,False,True

@@ -20,7 +20,7 @@ def show_scores(panel, csv_path, presets):
     view.bind("<Escape>", lambda _: view.destroy())
     body = ttk.Frame(view, padding=12)
     body.pack(fill="both", expand=True)
-    headings = ("순위", "데이터", "시나리오", "원본 구간", "모델", "빈방", "평균 오차", "유인 평균", "구역 일치", "한 칸 이내")
+    headings = ("순번", "데이터", "시나리오", "원본 구간", "모델", "빈방", "평균 오차", "유인 평균", "구역 일치", "한 칸 이내")
     table = ttk.Treeview(body, columns=headings, show="headings", height=len(rows)+1, selectmode="browse")
     for col, width in zip(headings, (48, 76, 84, 76, 88, 56, 90, 90, 82, 82)):
         table.heading(col, text=col)

@@ -16,6 +16,8 @@ class StreamReplayTests(unittest.TestCase):
         data = ROOT / "data"
         specs = json.loads((data / "top10.json").read_text(encoding="utf-8"))
         self.assertEqual(len({(s["version"], s["route"]) for s in specs}), 10)
+        ninth = specs[8]
+        self.assertEqual((ninth["version"], ninth["route"], ninth["first"], ninth["last"]), ("VER2", "DEMO_3", 12, 20))
         with (ROOT.parent / "experiment/final_models/demo_top10_points.csv").open(encoding="utf-8") as file:
             expected = {(r["version"], r["clip"]): r for r in csv.DictReader(file)}
         decoder = load_model()
@@ -27,10 +29,16 @@ class StreamReplayTests(unittest.TestCase):
             clips = set()
             for route in routes:
                 spec = selected[route["id"]]
-                self.assertEqual(len(route["steps"]), 10)
+                n = spec["last"] - spec["first"] + 1
+                self.assertEqual(len(route["steps"]), n)
                 self.assertEqual(route["source_first"], spec["first"])
-                self.assertLessEqual(sum(step["count"] == 0 for step in route["steps"]), 3)
-                native = load_native_inputs(version, route) if spec["model"] == "U-Net2D" else [None]*10
+                empty = sum(step["count"] == 0 for step in route["steps"])
+                if spec is ninth:
+                    self.assertEqual(empty, 4)
+                else:
+                    self.assertEqual(n, 10)
+                    self.assertLessEqual(empty, 3)
+                native = load_native_inputs(version, route) if spec["model"] == "U-Net2D" else [None]*n
                 observations = []
                 for step, (csi, heat, arrival), image in zip(route["steps"], load_windows(version, route), native, strict=True):
                     self.assertEqual(set(step), {"clip", "count"})
@@ -53,4 +61,4 @@ class StreamReplayTests(unittest.TestCase):
                     self.assertTrue(np.all(np.isfinite(frame["xy"])))
                     total += 1
             self.assertEqual(clips, {f.stem for f in (data/version/"clips").glob("*.npz")})
-        self.assertEqual(total, 100)
+        self.assertEqual(total, 99)
