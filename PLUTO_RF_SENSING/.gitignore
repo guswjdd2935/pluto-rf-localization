@@ -8,7 +8,8 @@ __pycache__/
 .idea/
 Thumbs.db
 .DS_Store
-/demo/recordings/
+/demo/recordings/*
+!/demo/recordings/PLUTO_DEMO*.avi
 # The parent research repository ignores directories named data.
 !/demo/data/
 /experiment/dataset/
