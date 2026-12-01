@@ -28,6 +28,7 @@ class StreamReplayTests(unittest.TestCase):
             for route in routes:
                 spec = selected[route["id"]]
                 self.assertEqual(len(route["steps"]), 10)
+                self.assertLessEqual(sum(step["count"] == 0 for step in route["steps"]), 3)
                 native = load_native_inputs(version, route) if spec["model"] == "U-Net2D" else [None]*10
                 observations = []
                 for step, (csi, heat, arrival), image in zip(route["steps"], load_windows(version, route), native, strict=True):

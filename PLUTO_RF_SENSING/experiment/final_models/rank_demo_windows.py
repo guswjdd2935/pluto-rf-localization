@@ -18,14 +18,21 @@ def select(catalog, results):
     windows = scores.drop_duplicates(["version", "route", "first"]).reset_index(drop=True)
     routes = {(v, route["id"]): route["steps"] for v in ("VER1", "VER2")
               for route in json.loads((catalog / v / "routes.json").read_text(encoding="utf-8"))}
-    groups, clips = [], []
+    groups, clips, allowed = [], [], []
     for row in windows.itertuples():
         group = row.version, row.route
-        groups.append(group)
         steps = routes[group][row.first - 1:row.last]
         if len(steps) != 10:
             raise ValueError(f"Expected ten consecutive points in {group}")
+        empty = sum(step["count"] == 0 for step in steps)
+        if empty != row.empty:
+            raise ValueError(f"Empty count differs from original recording: {group}, point {row.first}")
+        if empty > 3:
+            continue
+        allowed.append(row.Index)
+        groups.append(group)
         clips.append([(row.version, step["clip"]) for step in steps])
+    windows = windows.loc[allowed]
     capacity = [[group == key for group in groups] for key in sorted(set(groups))]
     capacity.extend([[segment.count(key) for segment in clips] for key in sorted(set().union(*clips))])
     result = milp(windows.error_m.to_numpy(), integrality=np.ones(len(windows)), bounds=Bounds(0, 1),
