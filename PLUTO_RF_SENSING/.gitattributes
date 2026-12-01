@@ -5,3 +5,4 @@
 *.npz -text
 /demo/data/**/clips/*.npz filter=lfs diff=lfs merge=lfs -text
 /demo/model/*.pt filter=lfs diff=lfs merge=lfs -text
+/experiment/final_models/weights/*.pt filter=lfs diff=lfs merge=lfs -text

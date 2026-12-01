@@ -26,5 +26,8 @@ Thumbs.db
 /experiment/**/*.pkl
 /experiment/**/*.joblib
 /experiment/**/*.zip
+!/experiment/people_count/deep_learning/sources.zip
+!/experiment/final_models/weights/*.pt
+/experiment/final_models/work/
 /experiment/preprocessing/**/*.csv
 /experiment/people_count/**/*.csv

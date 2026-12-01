@@ -15,13 +15,12 @@ from pathlib import Path
 from tkinter import ttk
 
 import numpy as np
-from display import AUTO_COUNT, SCENARIO_COUNT, Display
+from display import AUTO_COUNT, Display
 from recording import Recording
 
 
 ROOT = Path(__file__).resolve().parent
-TOP5 = "추천 TOP 5 · 시나리오 인원 고정"
-MODEL_LABELS = {"Tiny CNN": "Tiny CNN", "lwm": "LWM"}
+TOP5 = "시연 시나리오"
 VERSIONS = {"VER1 · 편집본": "VER1", "VER2 · 현장 재수집": "VER2"}
 LOCATION_MODES = {"끄기": "off", "인접 구역 우선": "neighbors", "상하좌우 한 칸 제한": "one_step",
                   "칼만 위치·속도": "kalman"}
@@ -62,7 +61,7 @@ def load_windows(version, route):
                        else (np.arange(40)+1) * WINDOW / 40)
         heat = np.full((40,256), np.nan, dtype=np.float32)
         heat[np.searchsorted(selected,valid)] = 20*np.log10(np.maximum(np.abs(csi),1e-12))
-        windows.append((csi, heat, arrival, step["count"]))
+        windows.append((csi, heat, arrival))
     return windows
 
 
@@ -129,14 +128,6 @@ class Demo:
         self.routes.pack(fill="x",ipady=3)
         self.routes.bind("<<ComboboxSelected>>",lambda _: self.select_route())
         label(var=self.plan,size=10,color="#476975")
-        options = tk.Frame(body, bg="#f1f5f5")
-        options.pack(fill="x", pady=(7,2))
-        self.count_check = ttk.Checkbutton(options, text="시나리오 인원 고정", variable=self.count_mode,
-                        onvalue=SCENARIO_COUNT, offvalue=AUTO_COUNT,
-                        command=self.refresh_prediction)
-        self.count_check.pack(side="left")
-        ttk.Checkbutton(options, text="정답 라벨 표시", variable=self.renderer.show_ground_truth,
-                        command=self.renderer.refresh_ground_truth).pack(side="left", padx=(10,0))
         location = tk.Frame(body, bg="#f1f5f5")
         location.pack(fill="x", pady=(6,0))
         tk.Label(location, text="위치 보정", bg="#f1f5f5", fg="#294653",
@@ -183,9 +174,9 @@ class Demo:
         if group == TOP5:
             if not self.in_top5:
                 self.manual_location = self.location_mode.get(), self.gate_enabled.get()
-            for i, spec in enumerate(self.top5, 1):
+            for spec in self.top5:
                 route = next(r for r in self.library[spec["version"]] if r["id"] == spec["route"])
-                name = f"고정 {i}위 · {route['id']} · {MODEL_LABELS[spec['model']]}"
+                name = route["id"]
                 self.choices[name] = route
                 self.presets[name] = spec
             selected = 0
@@ -193,7 +184,7 @@ class Demo:
             if self.in_top5:
                 self.location_mode.set(self.manual_location[0])
                 self.gate_enabled.set(self.manual_location[1])
-            for route in sorted(self.library[VERSIONS[group]],key=lambda r: (not r["fixed_default"],r["id"])):
+            for route in sorted(self.library[VERSIONS[group]],key=lambda r: r["id"]):
                 name = route["id"]
                 if route["name"] != name:
                     name += " · "+route["name"]
@@ -212,45 +203,29 @@ class Demo:
             self.model_name = preset["model"]
             self.location_mode.set(next(k for k,v in LOCATION_MODES.items() if v == preset["method"]))
             self.gate_enabled.set(preset["gate"] == "on")
-            fixed = preset["count_mode"] == "fixed"
         else:
             self.active_version = VERSIONS[self.version.get()]
             self.model_name = "Tiny CNN"
-            fixed = route["fixed_default"]
-        self.count_mode.set(SCENARIO_COUNT if fixed else AUTO_COUNT)
-        for control in (self.count_check, self.gate_check):
-            control.configure(state="disabled" if preset else "normal")
-        self.modes.configure(state="disabled" if preset else "readonly")
-        self.renderer.set_count_locked(bool(preset))
-        self.renderer.model_name.set(MODEL_LABELS[self.model_name])
+        self.count_mode.set(AUTO_COUNT)
         self.renderer.select(route, self.active_version)
-        counts = [s["count"] for s in route["steps"]]
-        flow = [n for i,n in enumerate(counts) if not i or n!=counts[i-1]]
-        source = "편집본" if self.active_version == "VER1" else "재수집본"
-        self.plan.set(f"{source} · " + " → ".join(map(str,flow))+f"명   ·   {len(counts)*2}초")
+        self.plan.set(f"{len(route['steps'])}포인트 · {len(route['steps'])*WINDOW:.0f}초")
         self.reset_view()
 
-    def count_for_step(self, planned):
-        mode = self.count_mode.get()
-        if mode == SCENARIO_COUNT:
-            return planned
-        return None if mode == AUTO_COUNT else mode
-
-    def apply_settings(self, plan, point_index):
+    def apply_settings(self, point_index):
         result = self.raw_prediction
-        fixed = self.count_for_step(plan["count"])
-        count = result["auto"] if fixed is None else fixed
+        mode = self.count_mode.get()
+        count = result["auto"] if mode == AUTO_COUNT else mode
         correction = LOCATION_MODES[self.location_mode.get()]
         self.observations[point_index:] = [(result["auto"], result["probabilities"], count, correction)]
         frames = self.model.decode_route(self.observations, gate=self.gate_enabled.get())
         revised = sum(old["steps"] != new["steps"]
                       for old, new in zip(self.renderer.position_frames, frames[:-1]))
         self.renderer.position_frames = frames
-        return dict(frames[-1], plan=plan, revised_points=revised)
+        return dict(frames[-1], revised_points=revised)
 
     def refresh_prediction(self, _event=None):
         if self.result is not None:
-            self.result = self.apply_settings(self.result["plan"], self.index - 1)
+            self.result = self.apply_settings(self.index - 1)
         self.redraw()
 
     def reset_view(self):
@@ -300,7 +275,7 @@ class Demo:
     def advance(self, now):
         self.elapsed = min(now-self.started,len(self.windows)*WINDOW)
         t = max(0,self.elapsed-self.index*WINDOW)
-        csi,heat,arrival,count = self.windows[self.index]
+        csi,heat,arrival = self.windows[self.index]
         self.sampled = int(np.searchsorted(arrival,t,side="right"))
         self.valid = int(np.isfinite(heat[:self.sampled,0]).sum())
         prior = self.windows[self.index-1][1] if self.index else np.full_like(heat,np.nan)
@@ -310,13 +285,7 @@ class Demo:
             self.future = self.pool.submit(infer_window, self.model_name, self.model, csi)
         if self.future is not None and self.future.done():
             self.raw_prediction = self.future.result()
-            point = self.choices[self.scenario.get()]["steps"][self.index]
-            truth = np.zeros((3,3),dtype=bool)
-            for person in point["positions"]:
-                truth.flat[person["zone"]-1] = True
-            plan = {"count": point["count"], "zone": truth,
-                    "coords_m": [(p["x_m"], p["y_m"]) for p in point["positions"]]}
-            self.result = self.apply_settings(plan, self.index)
+            self.result = self.apply_settings(self.index)
             self.future = None
             self.index += 1
             if self.index == len(self.windows):

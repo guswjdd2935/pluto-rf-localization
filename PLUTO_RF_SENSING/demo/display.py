@@ -43,7 +43,6 @@ def set_korean_font():
 set_korean_font()
 
 AUTO_COUNT = -1
-SCENARIO_COUNT = -2
 TRACK_COLORS = ("#1D69AD", "#D16B10", "#15825C", "#8452A3", "#9F436D", "#526F25")
 
 
@@ -74,13 +73,9 @@ class Display:
         self.flip_horizontal = tk.BooleanVar(value=False)
         self.flip_vertical = tk.BooleanVar(value=False)
         self.show_xy_grid = tk.BooleanVar(value=False)
-        self.show_ground_truth = tk.BooleanVar(value=True)
         self.show_tracks = tk.BooleanVar(value=True)
         self.position_frames = []
         self.current_text = tk.StringVar(value="-- 명  /  WAITING")
-        self.model_name = tk.StringVar(value="Tiny CNN")
-        self.count_locked = False
-        self.count_buttons = []
         self.detail_text = tk.StringVar()
         self.status = tk.StringVar()
         self.overlay_text = tk.StringVar(value="대기 중")
@@ -146,14 +141,11 @@ class Display:
         sdr = ttk.LabelFrame(settings, text='RF SETTINGS  /  PLUTO+', padding=8)
         sdr.pack(fill='x', pady=(0, 10))
         for name, value in [('중심 주파수', '2425 MHz'), ('TX / RX gain', '0 / 25 dB'),
-                            ('IQ WINDOW', '40 bursts / 2 s'), ('추론 모델', self.model_name)]:
+                            ('IQ WINDOW', '40 bursts / 2 s')]:
             row = ttk.Frame(sdr)
             row.pack(fill='x', pady=3)
             ttk.Label(row, text=name, width=12).pack(side='left')
-            if value is self.model_name:
-                ttk.Label(row, textvariable=value).pack(side='left')
-            else:
-                ttk.Label(row, text=value).pack(side='left')
+            ttk.Label(row, text=value).pack(side='left')
         ttk.Label(sdr, textvariable=self.window_info, foreground=self.muted).pack(anchor='w', pady=(5, 2))
         ttk.Label(settings, text='SYSTEM LOG', style='Side.TLabel', font=('Malgun Gothic', 10, 'bold')).pack(anchor='w', pady=(5, 3))
         self.log = tk.Text(settings, height=6, wrap='word', bg=self.panel, fg=self.muted, relief='flat', font=('Consolas', 9))
@@ -207,7 +199,6 @@ class Display:
                                      variable=self.count_mode, style='Toolbutton')
             button.pack(side='left', fill='x', expand=True, padx=(0 if value == -1 else 3, 0))
             button.configure(command=self.on_count_change)
-            self.count_buttons.append(button)
         ttk.Label(countbox, textvariable=self.fixed_count_status,
                   style='Small.TLabel', wraplength=240).pack(anchor='w', pady=(4, 1))
         self.freeze_count_button = ttk.Button(countbox, text='현재 추정 인원 고정',
@@ -248,7 +239,7 @@ class Display:
         right.bind('<Configure>', fit_cards)
         self.spec_im = None
         self._init_map_ax()
-        self._paint_zones(np.zeros((3,3)),None)
+        self._paint_zones(np.zeros((3,3)))
         self._ax_dark(self.ax_spec)
         self.ax_spec.set_title("CSI MAGNITUDE | WAITING",loc="left",fontsize=9)
         self.ax_spec.set_xlabel("CSI frequency bin (256)")
@@ -303,15 +294,9 @@ class Display:
         self._on_display_flip()
 
     def _freeze_latest_count(self):
-        if self.last_result is not None and not self.count_locked:
+        if self.last_result is not None:
             self.count_mode.set(self.last_result["auto"])
             self.on_count_change()
-
-    def set_count_locked(self, locked):
-        self.count_locked = locked
-        for button in self.count_buttons:
-            button.configure(state="disabled" if locked else "normal")
-        self.freeze_count_button.configure(state="disabled" if locked or self.last_result is None else "normal")
 
     def select(self, route, version):
         self.position_frames.clear()
@@ -326,25 +311,16 @@ class Display:
         self.log.configure(state="disabled")
         self.last_point = None
 
-    def refresh_ground_truth(self):
-        self.log.tag_configure("ground_truth", elide=not self.show_ground_truth.get())
-        self.draw_result()
-
     def draw_result(self):
         r = self.last_result
-        gt = r["plan"] if r is not None and self.show_ground_truth.get() else None
         mode = self.count_mode.get()
-        mode_text = "시나리오 인원 고정" if mode == SCENARIO_COUNT else (
-            "AUTO · 인원 수 추정" if mode == AUTO_COUNT else f"{mode}명 고정")
-        if gt is not None:
-            mode_text += f"  /  정답 {gt['count']}명"
-        self.fixed_count_status.set(mode_text)
+        self.fixed_count_status.set("AUTO · 인원 수 추정" if mode == AUTO_COUNT else f"{mode}명 수동 고정")
         if r is None:
             self.current_text.set("-- 명  /  WAITING")
             self.detail_text.set("")
             self.overlay_text.set("대기 중")
             self._init_map_ax()
-            self._paint_zones(np.zeros((3,3)), None)
+            self._paint_zones(np.zeros((3,3)))
             if self.show_xy_grid.get():
                 self._draw_waypoint_grid()
             for i, label in enumerate(self.zone_labels, 1):
@@ -355,8 +331,8 @@ class Display:
         indices = np.asarray(r["zones"], dtype=int) - 1
         support[indices] = r["probabilities"][indices]
         self.current_text.set(f"{r['count']} 명")
-        self.detail_text.set(self._coordinate_text(r["xy"], gt))
-        self._draw_coord_map(None, None, support, gt=gt, pred_count=r["count"], predicted_coordinates_m=r["xy"])
+        self.detail_text.set(self._coordinate_text(r["xy"]))
+        self._draw_coord_map(support, pred_count=r["count"], predicted_coordinates_m=r["xy"])
 
     def update_view(self, result, history, state, sampled, valid, elapsed, point):
         mode = self.count_mode.get()
@@ -370,14 +346,13 @@ class Display:
             if point == 0:
                 self.log.delete("1.0", "end")
             elif result is not None:
-                self.log.insert("end", f"[{point:02d}] 표시 {result['count']}명", (),
-                                f" / 정답 {result['plan']['count']}명", ("ground_truth",), "\n", ())
+                self.log.insert("end", f"[{point:02d}] 추정 {result['count']}명\n")
                 self.log.see("end")
             self.log.configure(state="disabled")
             self.last_point = point
         if result is not self.last_result or mode != self.last_mode:
             self.last_result, self.last_mode = result, mode
-            self.freeze_count_button.configure(state="disabled" if result is None or self.count_locked else "normal")
+            self.freeze_count_button.configure(state="disabled" if result is None else "normal")
             self.draw_result()
         if history is None:
             if self.spec_im is not None:
@@ -467,7 +442,7 @@ class Display:
         t = H @ np.array([room_u, room_v, 1.0])
         return t[:2] / t[2]
 
-    def _paint_zones(self, prob, gt):
+    def _paint_zones(self, prob):
         if self._floor_corners is None:
             return
         for row in range(3):
@@ -489,9 +464,6 @@ class Display:
                         fontweight='bold', color='#FFFFFF' if filled else '#263C50',
                         bbox=dict(boxstyle='round,pad=.35', fc='#298E7D' if filled else '#FFFFFF',
                                   alpha=.90, ec='none'), zorder=12)
-                if gt is not None and np.asarray(gt['zone'])[row, col]:
-                    self.ax_map.add_patch(Polygon(points, closed=True, fill=False,
-                        edgecolor='#F04F67', linewidth=2.4, linestyle='--', zorder=8))
         if ROOM_HAS_BAKED_ZONE_LABELS:
             self._replace_embedded_zone_labels(prob)
 
@@ -550,18 +522,13 @@ class Display:
             fontsize=10, fontweight='bold', color='#17364D', zorder=30,
             bbox=dict(fc='white', alpha=.88, ec='#DDE7EE', pad=6))
 
-    def _coordinate_text(self, model_coordinates, gt=None):
+    def _coordinate_text(self, model_coordinates):
         coords = [self._coordinate_for_display(*point) for point in model_coordinates
                   if len(point) == 2 and min(point) >= 0]
         if coords:
             text = '예측 좌표 (x,y) m: ' + ', '.join(f'({x:.2f}, {y:.2f})' for x, y in coords)
         else:
             text = '예측 좌표 (x,y) m: (-1, -1) · 빈 공간'
-        if gt:
-            gt_coords = ', '.join(f'({x:.2f}, {y:.2f})' for x, y in
-                [self._coordinate_for_display(*point) for point in gt.get('coords_m', [])])
-            if gt_coords:
-                text += '   /   정답 좌표: ' + gt_coords
         return text
 
     def _draw_tracks(self):
@@ -605,12 +572,12 @@ class Display:
                 bbox=dict(boxstyle='round,pad=.30', fc='white', ec=color,
                           alpha=.95, linewidth=1.5), zorder=26)
 
-    def _draw_coord_map(self, coord_prob, coord_candidates, zone_prob, gt=None,
+    def _draw_coord_map(self, zone_prob,
                         pred_count=0, predicted_coordinates_m=None):
         # Pale zones show classifier support; bright markers show representative coordinates.
         self._init_map_ax()
         zone = np.asarray(zone_prob, dtype=float).reshape(3, 3)
-        self._paint_zones(zone, gt)
+        self._paint_zones(zone)
         if self.show_xy_grid.get():
             self._draw_waypoint_grid()
         if predicted_coordinates_m is None:
