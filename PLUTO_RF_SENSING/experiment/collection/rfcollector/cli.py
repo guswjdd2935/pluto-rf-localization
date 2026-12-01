@@ -96,6 +96,7 @@ def main(argv=None):
         "--people", type=int, choices=[0, 1, 2, 3], help="선택 인원수의 장면만 수집"
     )
     p.add_argument("--simulate", action="store_true")
+    p.add_argument("--live-ofdm", action="store_true", help="Show live Pluto OFDM without saving")
     p.add_argument(
         "--headless-sim", action="store_true", help="장비 미사용 통합 데모; 단일 장면"
     )
@@ -106,6 +107,12 @@ def main(argv=None):
         help="Open saved CSI without connecting to the radio",
     )
     a = p.parse_args(argv)
+    if a.live_ofdm:
+        if a.simulate or a.headless_sim or a.validate or a.view_csi:
+            p.error("--live-ofdm requires a real Pluto and runs independently of collection")
+        from .live import show_live
+
+        return show_live(json.loads(a.settings.read_text("utf-8-sig")))
     a.output = a.output or (DEMO_OUTPUT if a.demo_route else DATASET_DIR)
     if a.demo_route:
         if a.blind_route or a.only or a.people is not None:
