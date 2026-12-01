@@ -6,17 +6,12 @@ Pluto+로 측정한 CSI를 사용해 2.5 × 2.5 m 공간의 재실 인원(0~3명
 
 ## 최종 성능
 
-| 분할 | 모델 | 인원 정확 | ±1명 이내 | 구역 전체 일치 | 위치 오차(OSPA) |
-|---|---|---:|---:|---:|---:|
-| Test · 72건 | Mantis+TCN | 55.56% | 91.67% | 29.17% | **1.111 m** |
-| Test · 72건 | 공유 인코더 U-Net2D | 29.17% | 77.78% | 13.89% | 1.971 m |
-| Blind · 160건 | Mantis+TCN | **56.25%** | **91.25%** | **28.75%** | **1.218 m** |
-| Blind · 160건 | 공유 인코더 U-Net2D | 35.00% | 88.75% | 11.25% | 1.860 m |
-
-실제 인원 수는 두 모델 모두 CSI에서 자동으로 추정했습니다. OSPA는 인원 누락·과다 추정을 포함한 장면별 거리 오차입니다. Blind에서 대응된 사람만 계산한 평균 위치 오차는 Mantis+TCN 0.556 m(188/240건), U-Net2D 0.671 m(174/240건)입니다. U-Net은 원래 5×1584 구조를 사용하며, 이번 장비의 유효 측정 톤 1,272개에 맞춰 입력 가장자리를 0으로 채웠습니다. [실험 방법과 전체 결과](PLUTO_RF_SENSING/experiment/final_models/README.md) · [재학습 가중치](PLUTO_RF_SENSING/experiment/final_models/weights/) · [장면별 예측](PLUTO_RF_SENSING/experiment/final_models/predictions.csv)
+- **자동 인원 추정** · Mantis+TCN은 블라인드 640포인트 중 595개(92.97%)에서 인원 오차가 ±1명 이내였습니다. 인원 수 정확 일치는 60.00%(384/640), 실제 빈방 재현율은 99.38%(159/160)였습니다. 인원을 맞힌 384개에서 평균 위치 오차는 40.7 cm였습니다(빈방 159개 포함).
+- **인원 고정 시연** · 선정된 5개 경로에서 운영자가 장면별 인원을 지정했을 때 GUI의 평균 위치 오차는 **27.9 cm**였습니다. 71/80포인트(88.75%)에서 전원이 정답 칸 또는 상하좌우 한 칸 이내였고, 빈방 23포인트는 0 m로 포함했습니다. [시연 포인트별 결과](PLUTO_RF_SENSING/experiment/final_models/demo_fixed_points.csv)
+- **U-Net2D 별도 평가** · 같은 80포인트에서 인원 오차 ±1명 이내는 90.00%(72/80), 정확 일치는 41.25%(33/80)였습니다. 인원 정답 33개에서 위치 오차는 27.1 cm였습니다(빈방 16개 포함). [전체 분할과 평가 방법](PLUTO_RF_SENSING/experiment/final_models/README.md) · [가중치](PLUTO_RF_SENSING/experiment/final_models/weights/) · [포인트별 예측](PLUTO_RF_SENSING/experiment/final_models/predictions.csv)
 
 ## Windows 시연
 
-저장한 실측 RF 신호를 2초씩 재생하며 인원·위치·CSI를 화면에 표시합니다. 시연 입력은 정답 라벨을 사용하지 않습니다. 재생·녹화에 필요한 클립과 가중치가 포함되어 있습니다. [설치 및 실행](PLUTO_RF_SENSING/README.md) · [시연 화면 조작](PLUTO_RF_SENSING/demo/README.md)
+저장한 실측 RF 신호를 2초씩 재생하며 인원·위치·CSI를 화면에 표시합니다. AUTO는 CSI로 인원을 추정합니다. 인원 고정 시연에서는 운영자가 0~3명 버튼으로 해당 장면의 인원을 직접 지정합니다. 재생·녹화에 필요한 클립과 가중치가 포함되어 있습니다. [설치 및 실행](PLUTO_RF_SENSING/README.md) · [시연 화면 조작](PLUTO_RF_SENSING/demo/README.md)
 
 [실측 IQ 전처리 예제](PLUTO_RF_SENSING/experiment/README.md) · [초기 실험 자료](https://github.com/guswjdd2935/pluto-rf-localization/blob/4260d09bfb591b15fa90680ad872e39e3786bf11/README.md) · [개발 과정과 기여](https://github.com/guswjdd2935/pluto-rf-localization/blob/4260d09bfb591b15fa90680ad872e39e3786bf11/PLUTO%2B_DEMO/PROJECT_SUMMARY.md)

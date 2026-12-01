@@ -1,4 +1,4 @@
-"""Prepare one fixed 3–5 s observation per selected recording using the approved CSI pipeline."""
+"""Prepare independent two-second observations using the approved CSI pipeline."""
 import argparse
 import hashlib
 import json
@@ -18,7 +18,21 @@ from cfo_methods import Context
 from csi_estimators import estimate_csi
 
 
-def prepare(project, output):
+def aligned_noise(observed, channel):
+    aligned = observed * np.exp(-1j*np.angle((observed * channel.conj()).sum(axis=1)))[:, None]
+    return np.mean(np.abs(aligned-aligned.mean(axis=0))**2, axis=0)
+
+
+def combine_channels(channels, noise):
+    channels, noise = np.stack(channels), np.stack(noise)
+    weight = 1 / np.maximum(noise, np.median(noise, axis=1, keepdims=True)*.1 + 1e-12)
+    weight /= weight.sum(axis=0)
+    band = (channels * weight).sum(axis=0)
+    spread = np.sqrt((weight * np.abs(channels - band)**2).sum(axis=0))
+    return band.astype(np.complex64), spread.astype(np.float32)
+
+
+def prepare(project, output, all_windows=True):
     source = project / "preprocessing" / "06_burst_utilization" / "all_burst_csi.npz"
     with np.load(source, allow_pickle=False) as z:
         meta = json.loads(z["metadata"].item())
@@ -41,13 +55,17 @@ def prepare(project, output):
     edges = np.r_[starts, starts + 636]
     widths = np.diff(np.r_[edges, 1272])
 
-    def extract(record):
+    def extract(job):
+        record, start_s = job
         i = record["record_id"]
         folder = Path(record["folder"])
         scene = json.loads((folder / "scene.json").read_text(encoding="utf-8"))
         times = pd.read_csv(folder / "timing.csv")
+        end_s = start_s + 2
+        if end_s > float(scene["duration_s"]):
+            raise ValueError(f"Incomplete window {start_s}–{end_s}s for {folder}")
         ids = times.loc[times.completed_within_window & times.keep_return_relative_ms.between(
-            3000, 5000, inclusive="left"), "iq_index"].to_numpy()
+            start_s * 1000, end_s * 1000, inclusive="left"), "iq_index"].to_numpy()
         count = min(len(ids), 40)
         sampled = ids[np.linspace(0, len(ids)-1, count).round().astype(int)]
         sl = slice(off[i], off[i+1])
@@ -55,7 +73,8 @@ def prepare(project, output):
         take = approved[np.linspace(0, len(approved)-1, min(len(approved), 32)).round().astype(int)]
         key = record["record_key"]
         info = dict(record_key=key, split=scene["split"], scene=scene["scene_id"], count=scene["people_count"],
-                    positions=scene["planned_positions_m"], valid=len(take))
+                    positions=scene["planned_positions_m"], valid=len(take),
+                    start_s=start_s, end_s=end_s, sampled_bursts=count)
         band = np.zeros(1272, np.complex64)
         spread = np.zeros(1272, np.float32)
         small = np.zeros((32, 256), np.complex64)
@@ -77,23 +96,19 @@ def prepare(project, output):
             if np.linalg.norm(pooled - previous[j]) > 1e-4 * max(np.linalg.norm(previous[j]), 1e-12):
                 raise ValueError(f"Native CSI did not reproduce cached CSI for {key}, burst {k}")
             channels.append(ch)
-            aligned = obs * np.exp(-1j*np.angle((obs * ch.conj()).sum(axis=1)))[:, None]
-            noise.append(np.mean(np.abs(aligned-aligned.mean(axis=0))**2, axis=0))
-        channels, noise = np.stack(channels), np.stack(noise)
-        weight = 1 / np.maximum(noise, np.median(noise, axis=1, keepdims=True)*.1 + 1e-12)
-        weight /= weight.sum(axis=0)
-        band = (channels * weight).sum(axis=0)
-        spread = np.sqrt((weight * np.abs(channels - band)**2).sum(axis=0))
+            noise.append(aligned_noise(obs, ch))
+        band, spread = combine_channels(channels, noise)
         small[:len(take)] = previous[take]
-        return info, small, band.astype(np.complex64), spread.astype(np.float32)
+        return info, small, band, spread
 
     output.parent.mkdir(exist_ok=True, parents=True)
+    jobs = [(record, start) for record in records for start in ((0, 2, 4, 6) if all_windows else (3,))]
     with threadpool_limits(1), ThreadPoolExecutor(max_workers=4) as pool:
         result = []
-        for item in pool.map(extract, records):
+        for item in pool.map(extract, jobs):
             result.append(item)
             if len(result) % 80 == 0:
-                print(f"Prepared {len(result)}/{len(records)}", flush=True)
+                print(f"Prepared {len(result)}/{len(jobs)}", flush=True)
     rows, small, band, spread = zip(*result)
     for field in ("fingerprint", "scene"):
         if pd.DataFrame(rows).groupby(field).split.nunique().max() != 1:
@@ -107,5 +122,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("project", type=Path)
     cli.add_argument("output", type=Path)
+    cli.add_argument("--single-window", action="store_true", help="Reproduce the previous 3–5 s experiment")
     args = cli.parse_args()
-    prepare(args.project.resolve(), args.output)
+    prepare(args.project.resolve(), args.output, not args.single_window)

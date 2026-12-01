@@ -1,4 +1,4 @@
-"""Retrain both final architectures and score one automatic prediction per recording."""
+"""Retrain both final architectures and score each observation independently."""
 import argparse
 from collections import Counter
 from itertools import permutations
@@ -159,22 +159,61 @@ def evaluate(meta, cp, zp, centers, name):
     return rows
 
 
+def summary(g):
+    correct = g.loc[g.count_exact.eq(1)]
+    matched = int(g.matched.sum())
+    return dict(outputs=int(g.output.sum()), count_exact=g.count_exact.mean(), count_pm1=g.count_pm1.mean(),
+                count_correct_windows=len(correct), count_correct_empty_windows=int(correct.true_count.eq(0).sum()),
+                location_error_given_correct_count_m=correct.ospa_m.mean(),
+                zone_exact=g.zone_exact.mean(), zone_near=g.zone_near.mean(), ospa_m=g.ospa_m.mean(),
+                matched_people=matched, true_people=int(g.true_count.sum()),
+                matched_person_m=g.distance_sum_m.sum()/matched if matched else np.nan)
+
+
+def summarize_predictions(frame, demo=False):
+    groups = list(frame.groupby(["model", "split"], sort=False))
+    if demo:
+        for name, model_rows in frame.groupby("model", sort=False):
+            groups.append(((name, "ALL"), model_rows))
+            groups.append(((name, "VER2"), model_rows[model_rows.split.str.startswith("VER2/")]))
+    result = []
+    for (name, part), g in groups:
+        row = dict(model=name, split=part, scenes=g.record_key.nunique())
+        if "start_s" in frame:
+            row["windows"] = len(g)
+        if demo:
+            row.update(fixed_ospa_m=g.fixed_ospa_m.mean(), fixed_zone_exact=g.fixed_zone_exact.mean(),
+                       fixed_zone_near=g.fixed_zone_near.mean())
+        result.append(dict(row, **summary(g)))
+    return pd.DataFrame(result)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("inputs", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--weights", type=Path, help="Evaluate these saved weights without fitting")
+    parser.add_argument("--demo", action="store_true",
+                        help="Score demo routes, additionally decoding occupied zones with the supplied count")
     args = parser.parse_args()
+    if args.demo and not args.weights:
+        parser.error("--demo requires frozen --weights")
     args.output.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(4)
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
     with np.load(args.inputs, allow_pickle=False) as data:
         meta = pd.DataFrame(json.loads(data["metadata"].item()))
+        windows = (meta[["start_s", "end_s"]].drop_duplicates().sort_values("start_s").values.tolist()
+                   if "start_s" in meta else [[3, 5]])
+        if meta.groupby("record_key").split.nunique().max() != 1:
+            raise ValueError("A recording occurs in multiple splits")
         split = meta.split.to_numpy()
         valid = meta.valid.to_numpy() >= 2
         train = np.flatnonzero((split=="train") & valid)
         val = np.flatnonzero((split=="val") & valid)
+        if not args.weights and (not len(train) or not len(val)):
+            raise ValueError("Fitting requires separate nonempty train and validation splits")
         reference = (torch.load(args.weights/"mantis_tcn.pt", map_location="cpu", weights_only=False)
                      if args.weights else None)
         inputs, transforms = features(data, meta, train, reference["transforms"] if reference else None)
@@ -197,26 +236,31 @@ def main():
         if not args.weights:
             states = {name:[fit(name, seed, inputs, y, z, train, val) for seed in SEEDS] for name in branches}
             torch.save(dict(architecture=family, branches=states, transforms=transforms, centers=centers,
-                            active_subcarriers=1272, window_seconds=[3,5]), checkpoint)
+                            active_subcarriers=1272, training_windows_s=windows, duration_s=2), checkpoint)
         saved = torch.load(checkpoint, map_location="cpu", weights_only=False)
         if (saved["architecture"] != family or not np.array_equal(centers, saved["centers"])
                 or not all(np.array_equal(v, saved["transforms"][k]) for k,v in transforms.items())):
             raise ValueError(f"Incompatible checkpoint or input transforms: {checkpoint}")
         for name in branches:
             predictions[name] = predict(name, saved["branches"][name], inputs, np.flatnonzero(valid))
-    rows = evaluate(meta, predictions["Mantis_2026"][0], predictions["TCN"][1], centers, "Mantis+TCN")
-    rows += evaluate(meta, *predictions["UNet2D"], centers, "UNet2D")
+    rows = []
+    for name, (cp, zp) in (("Mantis+TCN", (predictions["Mantis_2026"][0], predictions["TCN"][1])),
+                           ("UNet2D", predictions["UNet2D"])):
+        automatic = evaluate(meta, cp, zp, centers, name)
+        if args.demo:
+            known_count = np.eye(4)[meta["count"].to_numpy()]
+            fixed = evaluate(meta, known_count, zp, centers, name)
+            for row, oracle in zip(automatic, fixed, strict=True):
+                for key in ("pred_zones", "zone_exact", "zone_near", "ospa_m", "matched", "distance_sum_m"):
+                    row["fixed_" + key] = oracle[key]
+        rows.extend(automatic)
     frame = pd.DataFrame(rows)
+    if "start_s" in meta:
+        for field in ("start_s", "end_s", "sampled_bursts"):
+            frame[field] = np.tile(meta[field], 2)
     frame["pred_count"] = frame["pred_count"].astype("Int64")
     frame.to_csv(args.output/"predictions.csv", index=False, encoding="utf-8")
-    result = []
-    for (name, part), g in frame.groupby(["model", "split"], sort=False):
-        result.append(dict(model=name, split=part, scenes=len(g), outputs=int(g.output.sum()),
-                           count_exact=g.count_exact.mean(), count_pm1=g.count_pm1.mean(),
-                           zone_exact=g.zone_exact.mean(), zone_near=g.zone_near.mean(), ospa_m=g.ospa_m.mean(),
-                           matched_people=int(g.matched.sum()), true_people=int(g.true_count.sum()),
-                           matched_person_m=g.distance_sum_m.sum()/g.matched.sum()))
-    result = pd.DataFrame(result)
+    result = summarize_predictions(frame, demo=args.demo)
     result.to_csv(args.output/"results.csv",index=False,float_format="%.8f")
     print(result.to_string(index=False), flush=True)
 
