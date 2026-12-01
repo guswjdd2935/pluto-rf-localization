@@ -330,8 +330,8 @@ table.t td.kk{color:var(--ink);font-weight:800}
 <!-- 18 demo: audience picks -->
 <section class="slide dark" id="demo">
 <p class="pill rise">GUI 시연 · 장면별 인원 수 고정</p>
-<h2 class="title rise d1">선정한 10개 구간의 평균 위치 오차 <span class="acc">24.54 cm</span></h2>
-<p class="body rise d2" style="margin-top:-16px">100포인트 중 88개에서 전원이 정답 칸 또는 상하좌우 한 칸 이내였습니다.<br>빈방 24개는 0 m로 포함했습니다. 사람이 있는 76포인트의 평균 오차는 32.29 cm였습니다.</p>
+<h2 class="title rise d1">혼합 시연 10편의 평균 위치 오차 <span class="acc">34.38 cm</span></h2>
+<p class="body rise d2" style="margin-top:-16px">앞쪽 5편 · 중간 3편 · 뒤쪽 2편. 100포인트 중 85개에서 전원이 정답 또는 상하좌우 한 칸 이내였습니다.<br>빈방 13개는 0 m로 포함했습니다. 사람이 있는 87포인트의 평균 오차는 39.52 cm였습니다.</p>
 <div class="scn rise d3" id="cards"></div>
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><button class="close" id="mclose">닫기 · Esc</button><p class="mt" id="mtitle"></p><div id="mbody"></div></div>
 </section>
@@ -359,9 +359,147 @@ const SCENARIOS = [
       3
     ],
     "pts": 10,
-    "errorCm": 13.781372489999999,
+    "errorCm": 13.7814,
     "near": 10,
-    "desc": "Tiny CNN",
+    "desc": "Tiny CNN · 1–10번",
+    "paths": [
+      [
+        3,
+        6,
+        5,
+        4,
+        8
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "src": ""
+  },
+  {
+    "id": "VER1",
+    "title": "DEMO_2",
+    "flow": [
+      0,
+      1,
+      2
+    ],
+    "pts": 10,
+    "errorCm": 28.5563,
+    "near": 7,
+    "desc": "Tiny CNN · 2–11번",
+    "paths": [
+      [
+        3,
+        6,
+        9,
+        8,
+        7,
+        4,
+        1
+      ],
+      [
+        3,
+        6,
+        5,
+        6,
+        9,
+        8
+      ]
+    ],
+    "src": ""
+  },
+  {
+    "id": "VER2",
+    "title": "DEMO_7",
+    "flow": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "pts": 10,
+    "errorCm": 30.4068,
+    "near": 9,
+    "desc": "Tiny CNN · 1–10번",
+    "paths": [
+      [
+        8,
+        9,
+        6,
+        3
+      ],
+      [
+        5,
+        4,
+        5,
+        6,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "src": ""
+  },
+  {
+    "id": "VER1",
+    "title": "DEMO_5",
+    "flow": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "pts": 10,
+    "errorCm": 31.3388,
+    "near": 10,
+    "desc": "Tiny CNN · 2–11번",
+    "paths": [
+      [
+        3,
+        6,
+        8,
+        7,
+        4,
+        1,
+        2
+      ],
+      [
+        3,
+        6,
+        9,
+        8,
+        7,
+        4
+      ],
+      [
+        3,
+        6,
+        9
+      ]
+    ],
+    "src": ""
+  },
+  {
+    "id": "VER2",
+    "title": "DEMO_6",
+    "flow": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "pts": 10,
+    "errorCm": 32.4513,
+    "near": 10,
+    "desc": "U-Net2D · 1–10번",
     "paths": [
       [
         3,
@@ -385,212 +523,84 @@ const SCENARIOS = [
     "id": "VER2",
     "title": "DEMO_1",
     "flow": [
-      0,
       1,
       2,
-      3
+      3,
+      2
     ],
     "pts": 10,
-    "errorCm": 17.77221638,
+    "errorCm": 34.4675,
     "near": 9,
-    "desc": "Tiny CNN",
+    "desc": "Tiny CNN · 4–13번",
     "paths": [
       [
         3,
         6,
         8,
         7,
-        4,
-        1
-      ],
-      [
-        3,
-        6,
-        9,
-        8
-      ],
-      [
-        3,
-        6
-      ]
-    ],
-    "src": ""
-  },
-  {
-    "id": "VER2",
-    "title": "DEMO_2",
-    "flow": [
-      0,
-      1,
-      2
-    ],
-    "pts": 10,
-    "errorCm": 21.8583982,
-    "near": 8,
-    "desc": "Tiny CNN",
-    "paths": [
-      [
-        3,
-        6,
-        9,
-        8,
-        7,
-        4
-      ],
-      [
-        3,
-        6,
-        5,
-        6,
-        9
-      ]
-    ],
-    "src": ""
-  },
-  {
-    "id": "VER1",
-    "title": "DEMO_2",
-    "flow": [
-      0,
-      1,
-      2
-    ],
-    "pts": 10,
-    "errorCm": 22.6296472,
-    "near": 8,
-    "desc": "Tiny CNN",
-    "paths": [
-      [
-        3,
-        6,
-        9,
-        8,
-        7,
-        4
-      ],
-      [
-        3,
-        6,
-        5,
-        6,
-        9
-      ]
-    ],
-    "src": ""
-  },
-  {
-    "id": "VER1",
-    "title": "DEMO_5",
-    "flow": [
-      0,
-      1,
-      2,
-      3
-    ],
-    "pts": 10,
-    "errorCm": 22.98804986,
-    "near": 10,
-    "desc": "Tiny CNN",
-    "paths": [
-      [
-        3,
-        6,
-        8,
-        7,
-        4,
-        1
-      ],
-      [
-        3,
-        6,
-        9,
-        8,
-        7
-      ],
-      [
-        3,
-        6
-      ]
-    ],
-    "src": ""
-  },
-  {
-    "id": "VER2",
-    "title": "DEMO_5",
-    "flow": [
-      0,
-      1,
-      2,
-      3
-    ],
-    "pts": 10,
-    "errorCm": 23.49244388,
-    "near": 8,
-    "desc": "U-Net2D",
-    "paths": [
-      [
-        3,
-        6,
-        8,
-        7,
-        4,
-        1
-      ],
-      [
-        3,
-        6,
-        9,
-        8,
-        7
-      ],
-      [
-        3,
-        6
-      ]
-    ],
-    "src": ""
-  },
-  {
-    "id": "VER2",
-    "title": "DEMO_3",
-    "flow": [
-      0,
-      1,
-      2,
-      3
-    ],
-    "pts": 10,
-    "errorCm": 23.931328309999998,
-    "near": 8,
-    "desc": "U-Net2D",
-    "paths": [
-      [
-        3,
-        6,
-        8,
-        5,
         4,
         1,
-        2
+        2,
+        3
+      ],
+      [
+        3,
+        6,
+        9,
+        8,
+        7,
+        4,
+        1
       ],
       [
         3,
         6,
         5,
-        8,
-        7
-      ],
-      [
-        3,
         6,
-        9
+        2
       ]
     ],
     "src": ""
   },
   {
     "id": "VER2",
-    "title": "DEMO_7",
+    "title": "DEMO_2",
+    "flow": [
+      1,
+      2
+    ],
+    "pts": 10,
+    "errorCm": 34.8096,
+    "near": 8,
+    "desc": "Tiny CNN · 4–13번",
+    "paths": [
+      [
+        3,
+        6,
+        9,
+        8,
+        7,
+        4,
+        1,
+        2,
+        3
+      ],
+      [
+        3,
+        6,
+        5,
+        6,
+        9,
+        8,
+        7,
+        4
+      ]
+    ],
+    "src": ""
+  },
+  {
+    "id": "VER2",
+    "title": "DEMO_5",
     "flow": [
       3,
       2,
@@ -598,24 +608,28 @@ const SCENARIOS = [
       0
     ],
     "pts": 10,
-    "errorCm": 30.40680884,
-    "near": 9,
-    "desc": "Tiny CNN",
+    "errorCm": 40.3009,
+    "near": 7,
+    "desc": "Tiny CNN · 10–19번",
     "paths": [
       [
-        8,
-        9,
-        6,
+        1,
+        2,
         3
       ],
       [
-        5,
+        7,
         4,
         5,
-        6,
+        2,
         3
       ],
       [
+        6,
+        9,
+        8,
+        5,
+        4,
         2,
         3
       ]
@@ -624,54 +638,68 @@ const SCENARIOS = [
   },
   {
     "id": "VER2",
-    "title": "DEMO_6",
+    "title": "DEMO_3",
     "flow": [
-      0,
-      1,
+      3,
       2,
-      3
+      1,
+      0
     ],
     "pts": 10,
-    "errorCm": 32.45127963,
-    "near": 10,
-    "desc": "U-Net2D",
+    "errorCm": 42.2464,
+    "near": 8,
+    "desc": "U-Net2D · 10–19번",
     "paths": [
       [
-        3,
-        6,
-        5,
+        2,
+        3
+      ],
+      [
+        7,
         4,
-        8
+        1,
+        2,
+        3
       ],
       [
-        3,
-        5
-      ],
-      [
-        3,
-        2
+        9,
+        8,
+        7,
+        4,
+        2,
+        3
       ]
     ],
     "src": ""
   },
   {
-    "id": "VER2",
-    "title": "DEMO_4",
+    "id": "VER1",
+    "title": "DEMO_1",
     "flow": [
-      0,
-      1,
-      2
+      2,
+      3,
+      2,
+      1
     ],
     "pts": 10,
-    "errorCm": 36.10621664,
-    "near": 8,
-    "desc": "Tiny CNN",
+    "errorCm": 55.4455,
+    "near": 7,
+    "desc": "Tiny CNN · 6–15번",
     "paths": [
+      [
+        8,
+        7,
+        4,
+        1,
+        2,
+        3
+      ],
       [
         3,
         6,
         9,
         8,
+        7,
         4,
         1,
         2
@@ -679,7 +707,10 @@ const SCENARIOS = [
       [
         3,
         6,
-        9
+        5,
+        6,
+        2,
+        3
       ]
     ],
     "src": ""

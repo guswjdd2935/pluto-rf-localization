@@ -1,4 +1,4 @@
-"""Find ten disjoint replay segments with minimum total fixed-count location error."""
+"""Minimize fixed-count error across ten disjoint early, middle and late windows."""
 import argparse
 import json
 from pathlib import Path
@@ -35,8 +35,14 @@ def select(catalog, results):
     windows = windows.loc[allowed]
     capacity = [[group == key for group in groups] for key in sorted(set(groups))]
     capacity.extend([[segment.count(key) for segment in clips] for key in sorted(set().union(*clips))])
+    starts = windows["first"].to_numpy()
+    phase = np.array([starts <= 3, (starts >= 4) & (starts <= 7), starts >= 8])
+    by_start = [starts == k for k in sorted(set(starts))]
     result = milp(windows.error_m.to_numpy(), integrality=np.ones(len(windows)), bounds=Bounds(0, 1),
-                  constraints=[LinearConstraint(np.ones(len(windows)), 10, 10),
+                  constraints=[LinearConstraint(phase, [5, 3, 2], [5, 3, 2]),
+                               LinearConstraint(by_start, 0, 3),
+                               LinearConstraint((starts >= 6) & (starts <= 7), 1, np.inf),
+                               LinearConstraint(windows.error_m.eq(windows.error_m.min()), 1, 1),
                                LinearConstraint(capacity, 0, 1)], options={"mip_rel_gap": 0})
     if not result.success:
         raise RuntimeError(result.message)

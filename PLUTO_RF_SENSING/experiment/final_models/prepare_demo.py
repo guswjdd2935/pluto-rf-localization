@@ -23,9 +23,20 @@ def demo_jobs(project, demo, all_routes=False):
     presets = [] if all_routes else read(demo / "top10.json")
     for version, source in (("VER1", "dataset"), ("VER2", "demo_data")):
         base = demo / version
-        routes = {r["id"]: r["steps"] for r in read(base / "routes.json")}
-        wanted = list(routes) if all_routes else [r["route"] for r in presets if r["version"] == version]
-        clips = {step["clip"] for route in wanted for step in routes[route]}
+        routes = {r["id"]: r for r in read(base / "routes.json")}
+        wanted = {}
+        selected = {s["route"]: s for s in presets if s["version"] == version}
+        for route_id in routes if all_routes else selected:
+            route = routes[route_id]
+            origin = route.get("source_first", 1)
+            points = list(enumerate(route["steps"], origin))
+            if not all_routes:
+                spec = selected[route_id]
+                points = [(i, step) for i, step in points if spec["first"] <= i <= spec["last"]]
+                if len(points) != spec["last"] - spec["first"] + 1:
+                    raise ValueError(f"Incomplete source interval for {version}/{route_id}")
+            wanted[route_id] = points
+        clips = {step["clip"] for points in wanted.values() for _, step in points}
         folder = project / source
         originals = {}
         for marker in folder.rglob("selected.json"):
@@ -34,8 +45,8 @@ def demo_jobs(project, demo, all_routes=False):
                 if scene_id in originals:
                     raise ValueError(f"Ambiguous source for {scene_id}")
                 originals[scene_id] = marker.parent / read(marker)["attempt"]
-        for route in wanted:
-            for point, step in enumerate(routes[route], 1):
+        for route, points in wanted.items():
+            for point, step in points:
                 clip = step["clip"]
                 original = originals[clip]
                 campaign = folder / original.relative_to(folder).parts[0]

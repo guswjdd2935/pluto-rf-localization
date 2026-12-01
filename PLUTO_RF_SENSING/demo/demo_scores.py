@@ -20,9 +20,9 @@ def show_scores(panel, csv_path, presets):
     view.bind("<Escape>", lambda _: view.destroy())
     body = ttk.Frame(view, padding=12)
     body.pack(fill="both", expand=True)
-    headings = ("순위", "데이터", "시나리오", "모델", "빈방", "평균 오차", "유인 평균", "구역 일치", "한 칸 이내")
+    headings = ("순위", "데이터", "시나리오", "원본 구간", "모델", "빈방", "평균 오차", "유인 평균", "구역 일치", "한 칸 이내")
     table = ttk.Treeview(body, columns=headings, show="headings", height=len(rows)+1, selectmode="browse")
-    for col, width in zip(headings, (48, 76, 84, 88, 56, 90, 90, 82, 82)):
+    for col, width in zip(headings, (48, 76, 84, 76, 88, 56, 90, 90, 82, 82)):
         table.heading(col, text=col)
         table.column(col, width=width, minwidth=width, anchor="center")
     table.pack(fill="both", expand=True)
@@ -39,8 +39,8 @@ def show_scores(panel, csv_path, presets):
         near += int(r["near"])
         error_sum += error * n
         table.insert("", "end", values=(rank, "편집본" if r["version"] == "VER1" else "재수집본",
-                     r["route"], r["model"], e, f"{error:.2f} cm", f"{occupied:.2f} cm",
+                     r["route"], f"{r['first']}–{r['last']}", r["model"], e, f"{error:.2f} cm", f"{occupied:.2f} cm",
                      f"{r['exact']}/{n}", f"{r['near']}/{n}"))
-    table.insert("", "end", values=("전체", "", "", "", empty, f"{error_sum/total:.2f} cm",
+    table.insert("", "end", values=("전체", "", "", "", "", empty, f"{error_sum/total:.2f} cm",
                  f"{error_sum/(total-empty):.2f} cm", f"{exact}/{total}", f"{near}/{total}"))
     ttk.Label(body, text="빈방은 오차 0 cm로 집계합니다. 한 칸 이내는 전원이 정답 구역 또는 상하좌우 이웃에 있는 포인트입니다.").pack(anchor="w", pady=(8, 0))

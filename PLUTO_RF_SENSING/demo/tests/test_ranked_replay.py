@@ -28,6 +28,7 @@ class StreamReplayTests(unittest.TestCase):
             for route in routes:
                 spec = selected[route["id"]]
                 self.assertEqual(len(route["steps"]), 10)
+                self.assertEqual(route["source_first"], spec["first"])
                 self.assertLessEqual(sum(step["count"] == 0 for step in route["steps"]), 3)
                 native = load_native_inputs(version, route) if spec["model"] == "U-Net2D" else [None]*10
                 observations = []
@@ -43,6 +44,7 @@ class StreamReplayTests(unittest.TestCase):
                     frame = decoder.decode_route(observations, gate=spec["gate"]=="on",
                                                  coordinates=result.get("coordinates"))[-1]
                     ref = expected[version, step["clip"]]
+                    self.assertEqual(int(ref["source_point"]), spec["first"] + len(observations) - 1)
                     self.assertEqual(count, int(ref["fixed_count"]))
                     if decoder.device.type == "cuda":
                         self.assertEqual(sorted(frame["zones"]), [int(z) for z in ref["pred_zones"].split()])
